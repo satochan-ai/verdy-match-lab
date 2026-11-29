@@ -23,7 +23,7 @@ export const u21KobeMatch = {
   awayTeamName: "U-21ヴィッセル神戸",
   homeScore: 1,
   awayScore: 3,
-  scheduleNote: "2026年11月29日（日）／ 前半 1–0 ／ 後半 0–3（東京V－神戸）。実際のキックオフは13:03。東京Vは4-4-2、神戸の開始時配置は未確認のためポジション別に掲載。",
+  scheduleNote: "2026年11月29日（日）／ 前半 1–0 ／ 後半 0–3（東京V－神戸）。実際のキックオフは13:03。神戸の開始時配置は未確認のためポジション別に掲載。",
 };
 
 export const u21KobeOfficialRecord: OfficialMatchRecord = {
@@ -50,6 +50,7 @@ export const u21KobeGoals: MatchGoal[] = [
 
 // 東京Vは4-4-2。DF・MFは左から、FWは公式表示順。
 export const u21KobeHomeOfficialLineup: U21OfficialLineup = {
+  formation: "4-4-2（観戦メモ）",
   starters: {
     GK: ["41 中村 圭佑"],
     DF: ["42 今井 健人", "79 井上 竜太", "83 松田 陸", "80 キム ヒョンウ"],

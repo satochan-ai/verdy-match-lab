@@ -63,8 +63,20 @@ test("Kobe goals, assists, cards, substitutions and stats match the recorded dat
 test("Kobe lineups keep the 4-4-2 positional order and benches", () => {
   assert.deepEqual(Object.values(home.starters).map(group => group.length), [1, 4, 4, 2]);
   assert.deepEqual(Object.values(away.starters).map(group => group.length), [1, 4, 5, 1]);
-  assert.deepEqual(home.starters.DF, ["42 今井 健人", "79 井上 竜太", "83 松田 陸", "80 キム ヒョンウ"]);
-  assert.deepEqual(home.starters.MF, ["30 川村 楽人", "28 山本 丈偉", "89 食野 壮磨", "24 仲山 獅恩"]);
+  assert.equal(home.formation, "4-4-2（観戦メモ）");
+  assert.equal(away.formation, undefined);
+  assert.deepEqual(home.starters, {
+    GK: ["41 中村 圭佑"],
+    DF: ["42 今井 健人", "79 井上 竜太", "83 松田 陸", "80 キム ヒョンウ"],
+    MF: ["30 川村 楽人", "28 山本 丈偉", "89 食野 壮磨", "24 仲山 獅恩"],
+    FW: ["84 山田 剛綺", "38 神田 奏真"],
+  });
+  assert.deepEqual(away.starters, {
+    GK: ["32 ウボング リチャード マンデー"],
+    DF: ["42 本間 ジャスティン", "43 山田 海斗", "70 三谷 友浩", "57 入江 羚介"],
+    MF: ["33 橋本 陸斗", "63 浅田 連", "38 浦 十藏", "28 濱﨑 健斗", "46 伊藤 湊太"],
+    FW: ["53 渡辺 隼斗"],
+  });
   assert.equal(Object.values(home.bench).flat().length, 7);
   assert.equal(Object.values(away.bench).flat().length, 7);
 });

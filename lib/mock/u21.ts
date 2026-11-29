@@ -94,6 +94,8 @@ type U21PositionGroups = {
 };
 
 export type U21OfficialLineup = {
+  /** 開始時フォーメーション。公式に無い場合は観戦メモ等の出典を括弧で付け、無ければ未設定。 */
+  formation?: string;
   starters: U21PositionGroups;
   bench: U21PositionGroups;
 };

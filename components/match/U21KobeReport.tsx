@@ -64,7 +64,7 @@ export function U21KobeReport() {
 
       <section className="space-y-2 text-[12px] leading-relaxed text-text-secondary">
         <h2 className="font-bold">公式資料と記録の補足</h2>
-        <p>スコア・得点者・得点時間・警告・入場者数・天候はJリーグ公式試合ページと照合しました。交代の時間・審判・アシスト・スタッツは観戦メモに基づき、公式ページでは確認できていません。先発と控えは東京Vが4-4-2（DF・MFは左から）、神戸はポジション別の掲載です。</p>
+        <p>スコア・得点者・得点時間・警告・入場者数・天候はJリーグ公式試合ページと照合しました。交代の時間・審判・アシスト・スタッツは観戦メモに基づき、公式ページでは確認できていません。東京Vのフォーメーション（4-4-2）も観戦メモに基づきます。神戸の開始時配置は未確認のため、ポジション別の掲載です。</p>
         <ul className="flex flex-wrap gap-x-3 gap-y-1">
           <li><a className="underline" href={u21KobeSources.match}>Jリーグ公式試合ページ</a></li>
         </ul>

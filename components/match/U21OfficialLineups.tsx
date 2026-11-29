@@ -7,6 +7,12 @@ function TeamLineup({ teamName, lineup }: { teamName: string; lineup: U21Officia
   return (
     <div className="space-y-4">
       <p className="text-[13px] font-bold text-text-primary">{teamName}</p>
+      {lineup.formation && (
+        <div>
+          <p className="text-[13px] font-bold text-deep-green">フォーメーション {lineup.formation}</p>
+          <p className="mt-0.5 text-[11px] text-text-secondary">各ラインとも左からの並び</p>
+        </div>
+      )}
 
       <dl className="space-y-2 text-[12px] lg:text-[13px]">
         {positions.map((position) => {
@@ -67,6 +73,16 @@ export function U21OfficialLineups({
   homeLineup: U21OfficialLineup;
   awayLineup: U21OfficialLineup;
 }) {
+  // フォーメーションを持たない側だけを注記の対象にする（持つ側は見出しで表示済み）。
+  const unconfirmedNames = [homeLineup.formation ? null : homeTeamName, awayLineup.formation ? null : awayTeamName].filter(
+    (name): name is string => name !== null,
+  );
+  const unconfirmedNote =
+    unconfirmedNames.length === 2
+      ? "フォーメーションは公式に確認できないため掲載していません。"
+      : unconfirmedNames.length === 1
+        ? `${unconfirmedNames[0]}のフォーメーションは公式に確認できないため掲載していません。`
+        : "";
   return (
     <section>
       <SectionHeader title="公式スタメン" eyebrow="OFFICIAL LINEUP" />
@@ -75,7 +91,7 @@ export function U21OfficialLineups({
         <TeamLineup teamName={awayTeamName} lineup={awayLineup} />
       </div>
       <p className="mt-2 text-[11px] leading-relaxed text-text-secondary">
-        公式発表されたStarting XI・ベンチです。フォーメーションは公式に確認できないため掲載していません。
+        公式発表されたStarting XI・ベンチです。{unconfirmedNote}
       </p>
     </section>
   );
