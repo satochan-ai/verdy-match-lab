@@ -51,6 +51,7 @@ import { notFound } from "next/navigation";
 import { getCategoryDetailHref } from "@/lib/data/category-match-details";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { ResultPendingNotice } from "@/components/match/ResultPendingNotice";
 import { BelezaMatchStats } from "@/components/match/BelezaMatchStats";
 import { MatchRecord } from "@/components/match/MatchRecord";
 import { FormationPitch } from "@/components/match/PredictedFormation";
@@ -216,6 +217,7 @@ export default async function BelezaMatchDetailPage({
   const displayStatus = resolveMatchStatus(belezaMatch, new Date());
   const isFinished = displayStatus === "finished";
   const isLive = displayStatus === "live";
+  const isResultPending = displayStatus === "result_pending";
   const isScheduled = displayStatus === "scheduled";
   const belezaScore = belezaMatch.isBelezaHome ? belezaMatch.homeScore : belezaMatch.awayScore;
   const opponentScore = belezaMatch.isBelezaHome ? belezaMatch.awayScore : belezaMatch.homeScore;
@@ -229,7 +231,7 @@ export default async function BelezaMatchDetailPage({
           ← 戻る
         </Link>
         <h1 className="text-[15px] font-bold text-text-primary">
-          {isFinished ? "試合終了" : isLive ? "LIVE" : "BELEZA MATCH PREVIEW"}
+          {isFinished ? "試合終了" : isLive ? "LIVE" : isResultPending ? "結果確認中" : "BELEZA MATCH PREVIEW"}
         </h1>
         <span className="w-8" />
       </div>
@@ -368,6 +370,7 @@ export default async function BelezaMatchDetailPage({
           caption="公式発表されたStarting XI・ベンチを掲載しています。INAC神戸の開始時フォーメーションは未確認のため掲載していません。"
         />
       )}
+      {isResultPending && <ResultPendingNotice />}
       {isScheduled && (
         <p className="text-[13px] text-text-secondary">
           キックオフ後、この画面でLIVE Scoreとメモを記録できます。
@@ -847,6 +850,7 @@ function BelezaElfenDetail() {
   const displayStatus = resolveMatchStatus(belezaElfenMatch, new Date());
   const isFinished = displayStatus === "finished";
   const isLive = displayStatus === "live";
+  const isResultPending = displayStatus === "result_pending";
 
   return (
     <div className="space-y-8 pb-4">
@@ -855,7 +859,7 @@ function BelezaElfenDetail() {
           ← 戻る
         </Link>
         <h1 className="text-[15px] font-bold text-text-primary">
-          {isFinished ? "試合終了" : isLive ? "LIVE" : "BELEZA MATCH PREVIEW"}
+          {isFinished ? "試合終了" : isLive ? "LIVE" : isResultPending ? "結果確認中" : "BELEZA MATCH PREVIEW"}
         </h1>
         <span className="w-8" />
       </div>
