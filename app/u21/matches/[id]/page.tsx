@@ -36,6 +36,7 @@ import { resolveMatchStatus } from "@/lib/match/status";
 import { u21IwataMatch, u21IwataHomeOfficialLineup, u21IwataAwayOfficialLineup, u21IwataGoals, u21IwataCards, u21IwataSubstitutions, u21IwataOfficialRecord } from "@/lib/mock/u21-iwata-result";
 import { U21LiveSection } from "@/components/match/U21LiveSection";
 import { U21OfficialLineups } from "@/components/match/U21OfficialLineups";
+import { U21FormationPhases } from "@/components/match/U21FormationPhases";
 import { MatchRecord } from "@/components/match/MatchRecord";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -220,6 +221,12 @@ export default async function U21MatchDetailPage({
         awayTeamName={match.awayTeamName}
         homeLineup={homeLineup}
         awayLineup={awayLineup}
+      />
+
+      <U21FormationPhases
+        verdyTeamName={match.isVerdyHome ? match.homeTeamName : match.awayTeamName}
+        opponentTeamName={match.isVerdyHome ? match.awayTeamName : match.homeTeamName}
+        verdyLineup={match.isVerdyHome ? homeLineup : awayLineup}
       />
 
       {isShimizu && (
