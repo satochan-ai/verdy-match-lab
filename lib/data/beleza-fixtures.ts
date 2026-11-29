@@ -1,3 +1,4 @@
+import { chukyoMatch } from "../mock/beleza-chukyo-empress.ts";
 import type { UpcomingFixture } from "../../types/domain";
 import { belezaOmiyaLeagueMatch } from "../mock/beleza-omiya-league.ts";
 import { belezaElfenLeagueMatch } from "../mock/beleza-elfen-league.ts";
@@ -86,9 +87,16 @@ export const belezaFixtures: CommonFixture[] = [
     // 皇后杯2回戦。相手は中京大学（JFA公式 m24・クラブ公式日程、2026-11-19確認）。
     id: "beleza-empress-2026-2", category: "beleza", teamName: belezaTeam.name,
     opponentName: "中京大学", competition: { name: "皇后杯 JFA 第48回全日本女子サッカー選手権大会", round: "2回戦" },
-    kickoffAt: "2026-11-28T14:00:00+09:00", kickoffStatus: "confirmed", dateLabel: "11.28 SAT",
-    venue: "Axisバードスタジアム", isHome: true, hideHomeAwayLabel: true, status: "scheduled",
+    kickoffAt: chukyoMatch.kickoffAt, kickoffStatus: "confirmed", dateLabel: "11.28 SAT",
+    venue: "Axisバードスタジアム", isHome: true, hideHomeAwayLabel: true, status: "finished", score: { home: 8, away: 0 }, detailMatchId: chukyoMatch.id,
     sourceUrl: "https://www.jfa.jp/match/empressscup_2026/match_page/m24.html",
+  },
+  {
+    id: "beleza-empress-2026-3", category: "beleza", teamName: belezaTeam.name,
+    opponentName: "セレッソ大阪ヤンマーレディース", competition: { name: "皇后杯 JFA 第48回全日本女子サッカー選手権大会", round: "3回戦" },
+    kickoffAt: "2026-12-06T13:00:00+09:00", kickoffStatus: "confirmed", dateLabel: "12.06 SUN",
+    venue: "テクノポート福井スタジアム", isHome: true, hideHomeAwayLabel: true, status: "scheduled",
+    sourceUrl: "https://www.verdy.co.jp/beleza/match/schedule/2026",
   },
   {
     // 開催候補日であり、正式な開催日・キックオフ・会場は未定。

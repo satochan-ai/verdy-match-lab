@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getLatestFinishedFixture, getNextFixture, getSeasonHistory, getUpcomingFixtures } from "./fixture-selectors.ts";
-import { belezaFixtures, toBelezaSeasonHistoryEntry, toBelezaUpcomingMatch } from "./beleza-fixtures.ts";
+import { belezaFixtures as currentFixtures, toBelezaSeasonHistoryEntry, toBelezaUpcomingMatch } from "./beleza-fixtures.ts";
 import { belezaActualLineup, belezaActualFormation, inacKobeActualLineup, belezaElfenMatch } from "../mock/beleza.ts";
-import { beforeBelezaInacResult } from "./beleza-inac-test-fixture.ts";
+import { beforeBelezaInacResult, beforeChukyoResult } from "./beleza-inac-test-fixture.ts";
 import { validateFixtures } from "./fixture-validation.ts";
 import { weLeagueStandings } from "../mock/beleza-standings.ts";
+
+const belezaFixtures = beforeChukyoResult(currentFixtures);
 
 test("BELEZA fixture collection is valid", () => {
   assert.equal(validateFixtures(belezaFixtures).length, 0);

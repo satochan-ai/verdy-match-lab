@@ -1,3 +1,4 @@
+import { chukyoMatch, chukyoTeam, chukyoHalfScores, chukyoGoals, chukyoSubstitutions, chukyoBelezaLineup, chukyoOpponentLineup, chukyoOfficialRecord, chukyoStats } from "@/lib/mock/beleza-chukyo-empress";
 import type { Metadata } from "next";
 import { FormationPhasePicker } from "@/components/match/FormationPhasePicker";
 import {
@@ -171,6 +172,7 @@ export default async function BelezaMatchDetailPage({
   const { id } = await params;
   if (!getCategoryDetailHref("beleza", id)) notFound();
 
+  if (id === chukyoMatch.id) return <BelezaChukyoDetail />;
   if (id === belezaInacLeagueMatch.id) return <BelezaInacLeagueDetail />;
   if (id === belezaSendaiLeagueMatch.id) return <BelezaSendaiLeagueDetail />;
   if (id === belezaNiigataLeagueMatch.id) return <BelezaNiigataLeagueDetail />;
@@ -450,6 +452,7 @@ function ArchivedMatchHero({
   awayScore,
   kickoffLabel,
   kickoffCaption = "予定KICK OFF",
+  hideHomeAwayLabel = false,
   venue,
   halfScores,
   goals,
@@ -463,6 +466,7 @@ function ArchivedMatchHero({
   awayScore: number;
   kickoffLabel: string;
   kickoffCaption?: string;
+  hideHomeAwayLabel?: boolean;
   venue: string;
   halfScores?: { firstHalf: string; secondHalf: string };
   goals: MatchGoal[];
@@ -483,12 +487,12 @@ function ArchivedMatchHero({
       {/* mobile: 正式名称を省略せず縦積みで表示する（横並びgridだとtruncateで名称が切れるため） */}
       <div className="mt-4 flex flex-col items-center gap-1.5 text-center lg:hidden">
         <p className="text-[16px] font-extrabold leading-snug text-text-primary">{homeTeamName}</p>
-        <p className="text-[10px] font-bold tracking-wide text-text-secondary">HOME</p>
+        {!hideHomeAwayLabel && <p className="text-[10px] font-bold tracking-wide text-text-secondary">HOME</p>}
         <p className="tabular-nums py-1 text-[22px] font-extrabold text-text-primary">
           {homeScore} - {awayScore}
         </p>
         <p className="text-[16px] font-extrabold leading-snug text-text-primary">{awayTeamName}</p>
-        <p className="text-[10px] font-bold tracking-wide text-text-secondary">AWAY</p>
+        {!hideHomeAwayLabel && <p className="text-[10px] font-bold tracking-wide text-text-secondary">AWAY</p>}
       </div>
 
       {halfScores && (
@@ -522,7 +526,7 @@ function ArchivedMatchHero({
             <p className="truncate text-[24px] font-extrabold leading-[1.15] text-text-primary">
               {homeTeamName}
             </p>
-            <p className="mt-0.5 text-[11px] font-bold tracking-wide text-text-secondary">HOME</p>
+            {!hideHomeAwayLabel && <p className="mt-0.5 text-[11px] font-bold tracking-wide text-text-secondary">HOME</p>}
           </div>
           <p className="tabular-nums px-4 text-[30px] font-extrabold text-text-primary">
             {homeScore} - {awayScore}
@@ -531,7 +535,7 @@ function ArchivedMatchHero({
             <p className="truncate text-[24px] font-extrabold leading-[1.15] text-text-primary">
               {awayTeamName}
             </p>
-            <p className="mt-0.5 text-[11px] font-bold tracking-wide text-text-secondary">AWAY</p>
+            {!hideHomeAwayLabel && <p className="mt-0.5 text-[11px] font-bold tracking-wide text-text-secondary">AWAY</p>}
           </div>
         </div>
 
@@ -1415,6 +1419,42 @@ function BelezaSendaiLeagueDetail() {
           {belezaSendaiLeagueViewerNotes.map((paragraph) => <p key={paragraph} className="text-[14px] leading-relaxed text-text-primary">{paragraph}</p>)}
         </section>
       )}
+    </div>
+  );
+}
+
+function BelezaChukyoDetail() {
+  const match = chukyoMatch;
+  return (
+    <div className="space-y-8 pb-4">
+      <Link href="/beleza" className="text-[13px] font-bold text-deep-green">← 戻る</Link>
+      <h1 className="text-[15px] font-bold text-text-primary">試合終了</h1>
+      <ArchivedMatchHero competition={match.competition} dateLabel={match.dateLabel} resultLabel="win"
+        homeTeamName={match.homeTeamName} awayTeamName={match.awayTeamName}
+        homeScore={match.homeScore} awayScore={match.awayScore} kickoffLabel="14:10"
+        kickoffCaption="実際のKICK OFF" hideHomeAwayLabel venue={match.venue} halfScores={chukyoHalfScores} goals={chukyoGoals} />
+      <p className="text-[12px] text-text-secondary">予定キックオフ14:00。雷のため開始が10分遅れました。</p>
+      <BelezaLiveOfficialLineups belezaTeam={belezaTeam} belezaLineup={chukyoBelezaLineup}
+        opponentTeam={chukyoTeam} opponentLineup={chukyoOpponentLineup}
+        caption="JFA公式記録の登録ポジションによる先発・控えです。実際の配置は未確認です。" />
+      <p className="text-[13px] text-text-secondary">監督：ベレーザ 楠瀬 直木 ／ 中京大学 大家 利之</p>
+      <MatchRecord homeTeamName={match.homeTeamName} awayTeamName={match.awayTeamName}
+        goals={chukyoGoals} cards={[]} substitutions={chukyoSubstitutions} officialRecord={chukyoOfficialRecord}
+        officialSourceLabel="JFA公式記録PDF" />
+      <p className="text-[12px] text-text-secondary">警告・退場は公式記録に記載なし。46分の * はハーフタイムの交代です。</p>
+      <section>
+        <SectionHeader title="試合スタッツ" eyebrow="MATCH STATS" />
+        <div className="border-y border-border bg-surface px-3 py-3">
+          <p className="mb-2 text-[12px] text-text-secondary">ベレーザ ／ 中京大学</p>
+          {chukyoStats.map(([label, home, away]) => <div key={label} className="flex justify-between gap-3 border-b border-border py-1.5 text-[13px] last:border-b-0"><span>{label}</span><span className="tabular-nums">{home} ／ {away}</span></div>)}
+        </div>
+        <p className="mt-2 text-[11px] text-text-secondary">JFA公式記録のチーム合計。オフサイド欄は間接FKの内数として公式記録の列順で表示しています。</p>
+      </section>
+      <section className="space-y-3">
+        <SectionHeader title="8得点で3回戦へ" eyebrow="MATCH REVIEW" />
+        <p className="text-[14px] leading-relaxed text-text-primary">ベレーザは3分に北村菜々美が先制し、前半に3得点。後半に5点を加えて中京大学に8–0で勝利し、皇后杯3回戦へ進出した。ダネル・タンと式田和がそれぞれ2得点。途中出場の式田が2点、青木夕菜が1点を挙げた。</p>
+        <p className="text-[12px] text-text-secondary"><a className="underline" href={match.sourceUrl}>JFA公式記録PDF</a> ／ <a className="underline" href="https://www.jfa.jp/match/empressscup_2026/match_page/m24.html">JFA試合詳細</a> ／ <a className="underline" href="https://www.verdy.co.jp/beleza/match/info/20261128024/result">ベレーザ公式結果</a></p>
+      </section>
     </div>
   );
 }
