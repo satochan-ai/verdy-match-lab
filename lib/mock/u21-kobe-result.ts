@@ -63,6 +63,17 @@ export const u21KobeHomeOfficialLineup: U21OfficialLineup = {
     MF: ["87 下吉 洸平", "88 木下 晴天", "90 川本 悠祐"],
     FW: ["51 大藤 颯太"],
   },
+  // 交代後の配置は観戦メモ。46分・80分は交代選手が同じ位置に入り形は不変。
+  formationPhases: {
+    source: "観戦メモ",
+    note: "69分以降、木下晴天（登録MF）はDF右で起用。川本悠祐は食野壮磨の位置に入った。",
+    phases: [
+      { label: "開始", formation: "4-4-2", rows: [[41], [42, 79, 83, 80], [30, 28, 89, 24], [84, 38]] },
+      { label: "46分", formation: "4-4-2", rows: [[41], [42, 79, 83, 80], [30, 28, 89, 24], [51, 38]] },
+      { label: "69分", formation: "4-4-2", rows: [[41], [42, 86, 85, 88], [30, 28, 90, 24], [51, 38]] },
+      { label: "80分", formation: "4-4-2", rows: [[41], [42, 86, 85, 88], [30, 28, 90, 87], [51, 38]] },
+    ],
+  },
 };
 
 export const u21KobeAwayOfficialLineup: U21OfficialLineup = {

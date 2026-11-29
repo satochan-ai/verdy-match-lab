@@ -98,6 +98,20 @@ export type U21OfficialLineup = {
   formation?: string;
   starters: U21PositionGroups;
   bench: U21PositionGroups;
+  /** 交代等による時間別の配置（任意）。出典を確認できた試合だけ設定し、推測では埋めない。 */
+  formationPhases?: U21FormationPhases;
+};
+
+/**
+ * 時間別の配置。rows は背番号で、GKから前線の順、各行は攻撃方向を上にしたときの左から右。
+ * 背番号は同じ U21OfficialLineup の starters / bench に登録済みの選手に限る。
+ */
+export type U21FormationPhases = {
+  /** 出典（例：「観戦メモ」）。見出しと注記に表示する。 */
+  source: string;
+  /** 配置に関する補足（例：登録ポジションと異なる起用）。無ければ未設定。 */
+  note?: string;
+  phases: { label: string; formation: string; rows: number[][] }[];
 };
 
 /**
