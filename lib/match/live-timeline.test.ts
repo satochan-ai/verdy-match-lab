@@ -27,15 +27,30 @@ test("before kickoff: scheduled, no LIVE, target is NEXT", () => {
   assert.equal(getNextFixture(fixtures, now)?.id, "t-target");
 });
 
-test("kickoff / +45min / +90min / +4h with no official result stay live (current spec), never finished", () => {
+test("kickoff / +45min / +90min / +150min with no official result stay live, never finished", () => {
   const fixtures = [earlier, target(), following];
-  for (const offset of [0, 1_000, 45 * MIN, 90 * MIN, 4 * 60 * MIN]) {
+  for (const offset of [0, 1_000, 45 * MIN, 90 * MIN, 150 * MIN]) {
     const now = at(offset);
     assert.equal(resolveMatchStatus({ status: "scheduled", kickoffAt: KICKOFF }, now), "live", `offset ${offset}ms`);
     assert.equal(liveOf(fixtures, now)?.id, "t-target");
     // LIVE中の試合はNEXT/NEXT5から外れ、次戦が繰り上がる。
     assert.equal(getNextFixture(fixtures, now)?.id, "t-following");
     assert.equal(getUpcomingFixtures(fixtures, now, 5).some((f) => f.id === "t-target"), false);
+  }
+});
+
+test("past the live window with no official result: result_pending, not LIVE, not finished, does not hide NEXT", () => {
+  const fixtures = [earlier, target(), following];
+  for (const offset of [150 * MIN + 1_000, 4 * 60 * MIN, 3 * 24 * 60 * MIN]) {
+    const now = at(offset);
+    const resolved = resolveMatchStatus({ status: "scheduled", kickoffAt: KICKOFF }, now);
+    assert.equal(resolved, "result_pending", `offset ${offset}ms`);
+    assert.notEqual(resolved, "finished");
+    // 結果確認中の試合はLIVEとして拾われず、カードは次戦を表示する。
+    assert.equal(liveOf(fixtures, now), undefined);
+    assert.equal(getNextFixture(fixtures, now)?.id, "t-following");
+    // 公式結果未登録のためLASTにも現れない。
+    assert.equal(getLatestFinishedFixture(fixtures)?.id, "t-earlier");
   }
 });
 

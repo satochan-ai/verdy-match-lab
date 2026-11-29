@@ -15,6 +15,7 @@ import { OfficialLineups } from "@/components/match/OfficialLineups";
 import { AvailabilityInfo } from "@/components/match/AvailabilityInfo";
 import { PreviousMatchSummary } from "@/components/match/PreviousMatchSummary";
 import { HalfTimeNote } from "@/components/match/HalfTimeNote";
+import { ResultPendingNotice } from "@/components/match/ResultPendingNotice";
 import { MatchRecord } from "@/components/match/MatchRecord";
 import { ViewerReview, YokohamaFmPredictionCheck, YokohamaFmViewerReview } from "@/components/match/YokohamaFmResultExtras";
 import { fukuokaViewerReview } from "@/lib/match/fukuoka-review";
@@ -45,13 +46,16 @@ export default async function MatchDetailPage({
 
   const isMitoResult = match.id === "sched-mito";
   const displayStatus = resolveMatchStatus(match, new Date());
-  const displayMatch = displayStatus === match.status ? match : { ...match, status: displayStatus };
+  // "result_pending"は表示専用の中間状態で、Match.statusへは入れない（元データのstatusのまま渡す）。
+  const displayMatch =
+    displayStatus === match.status || displayStatus === "result_pending" ? match : { ...match, status: displayStatus };
 
   const statusLabel = {
     scheduled: "試合前",
     live: "LIVE",
     half_time: "ハーフタイム",
     finished: "試合終了",
+    result_pending: "結果確認中",
   }[displayStatus];
 
   // 開始時フォーメーションが公式で未確認の試合（両側未設定）では、ピッチ型の公式スタメン欄を出さない
@@ -254,6 +258,13 @@ export default async function MatchDetailPage({
       {displayStatus === "live" && (
         <div className="space-y-8">
           <LiveGuidePanel match={displayMatch} />
+          {officialLineupsBlock}
+        </div>
+      )}
+
+      {displayStatus === "result_pending" && (
+        <div className="space-y-8">
+          <ResultPendingNotice />
           {officialLineupsBlock}
         </div>
       )}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCategoryDetailHref } from "@/lib/data/category-match-details";
+import { ResultPendingNotice } from "@/components/match/ResultPendingNotice";
 import {
   u21Match,
   u21HomeOfficialLineup,
@@ -115,6 +116,7 @@ export default async function U21MatchDetailPage({
     live: "LIVE",
     half_time: "ハーフタイム",
     finished: "試合終了",
+    result_pending: "結果確認中",
   }[displayStatus];
   const isFinished = displayStatus === "finished" && match.homeScore !== undefined && match.awayScore !== undefined;
   // 勝敗はヴェルディ視点（isVerdyHome）で判定する。ホーム/アウェイの得点をヴェルディ視点の
@@ -210,6 +212,7 @@ export default async function U21MatchDetailPage({
           awayTeamName={match.awayTeamName}
         />
       )}
+      {displayStatus === "result_pending" && <ResultPendingNotice />}
       {displayStatus === "scheduled" && (
         <p className="text-[13px] text-text-secondary">
           キックオフ後、この画面でLIVE Scoreとメモを記録できます。
