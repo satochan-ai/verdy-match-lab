@@ -9,10 +9,10 @@ test("J1 standings hold exactly 20 clubs with unique, sequential ranks 1-20", ()
   assert.equal(new Set(j1Standings.entries.map((entry) => entry.teamName)).size, 20);
 });
 
-test("東京ヴェルディの第16節成績", () => {
+test("東京ヴェルディの第17節成績", () => {
   assert.deepEqual(j1Standings.entries.find(e => e.teamName === "東京ヴェルディ"), {
-    rank: 15, teamName: "東京ヴェルディ", played: 16, wins: 3, draws: 6, losses: 7,
-    goalsFor: 12, goalsAgainst: 23, goalDifference: -11, points: 15,
+    rank: 18, teamName: "東京ヴェルディ", played: 17, wins: 3, draws: 6, losses: 8,
+    goalsFor: 13, goalsAgainst: 27, goalDifference: -14, points: 15,
   });
 });
 
@@ -26,12 +26,13 @@ test("J1 standings entries are internally consistent (points and goal difference
 
 test("J1 standings expose the official source and as-of label", () => {
   assert.equal(j1Standings.sourceUrl, "https://www.jleague.jp/j1/standings/2026-27/");
-  assert.equal(j1Standings.asOfLabel, "2026年11月25日21:59更新");
+  assert.equal(j1Standings.asOfLabel, "2026年11月29日18:15更新");
 });
 
-test("J1 standings snapshot includes the 7 completed round 16 matches and has balanced totals", () => {
+test("J1 standings snapshot reflects the official 11/29 18:15 update (14 clubs at 17 played, 6 at 16) and has balanced totals", () => {
   const entries = j1Standings.entries;
-  assert.equal(entries.filter((entry) => entry.played === 16).length, 14);
+  assert.equal(entries.filter((entry) => entry.played === 17).length, 14);
+  assert.equal(entries.filter((entry) => entry.played === 16).length, 6);
   assert.equal(entries.reduce((sum, e) => sum + e.wins, 0), entries.reduce((sum, e) => sum + e.losses, 0));
   assert.equal(entries.reduce((sum, e) => sum + e.goalsFor, 0), entries.reduce((sum, e) => sum + e.goalsAgainst, 0));
   assert.equal(entries.find((entry) => entry.teamName === "横浜F・マリノス")?.rank, 7);
@@ -39,26 +40,26 @@ test("J1 standings snapshot includes the 7 completed round 16 matches and has ba
 
 test("全20クラブの順位と公式成績", () => {
   assert.deepEqual(j1Standings.entries.map(e => [e.teamName, e.points, e.played, e.wins, e.draws, e.losses, e.goalsFor, e.goalsAgainst, e.goalDifference]), [
-    ["FC東京", 37, 16, 11, 4, 1, 38, 10, 28],
-    ["サンフレッチェ広島", 32, 16, 9, 5, 2, 36, 14, 22],
-    ["柏レイソル", 31, 15, 10, 1, 4, 31, 21, 10],
-    ["FC町田ゼルビア", 30, 15, 8, 6, 1, 30, 10, 20],
-    ["川崎フロンターレ", 28, 16, 8, 4, 4, 31, 25, 6],
-    ["ヴィッセル神戸", 27, 15, 8, 3, 4, 24, 16, 8],
-    ["横浜F・マリノス", 26, 16, 6, 8, 2, 25, 18, 7],
-    ["鹿島アントラーズ", 24, 15, 7, 3, 5, 30, 25, 5],
-    ["ファジアーノ岡山", 23, 16, 7, 2, 7, 19, 22, -3],
-    ["浦和レッズ", 23, 16, 7, 2, 7, 26, 33, -7],
-    ["京都サンガF.C.", 19, 15, 5, 4, 6, 21, 24, -3],
-    ["名古屋グランパス", 18, 16, 5, 3, 8, 17, 24, -7],
-    ["セレッソ大阪", 18, 16, 4, 6, 6, 18, 30, -12],
-    ["ジェフユナイテッド千葉", 16, 16, 4, 4, 8, 18, 26, -8],
-    ["東京ヴェルディ", 15, 16, 3, 6, 7, 12, 23, -11],
-    ["水戸ホーリーホック", 15, 16, 4, 3, 9, 15, 27, -12],
-    ["清水エスパルス", 15, 16, 4, 3, 9, 11, 26, -15],
-    ["V・ファーレン長崎", 14, 16, 3, 5, 8, 18, 24, -6],
-    ["ガンバ大阪", 12, 15, 2, 6, 7, 16, 25, -9],
-    ["アビスパ福岡", 8, 16, 2, 2, 12, 15, 28, -13],
+    ["FC東京", 38, 17, 11, 5, 1, 39, 11, 28],
+    ["柏レイソル", 34, 16, 11, 1, 4, 34, 22, 12],
+    ["FC町田ゼルビア", 33, 16, 9, 6, 1, 34, 11, 23],
+    ["サンフレッチェ広島", 32, 17, 9, 5, 3, 37, 17, 20],
+    ["ヴィッセル神戸", 30, 16, 9, 3, 4, 27, 17, 10],
+    ["川崎フロンターレ", 28, 17, 8, 4, 5, 32, 27, 5],
+    ["横浜F・マリノス", 27, 17, 6, 9, 2, 26, 19, 7],
+    ["鹿島アントラーズ", 25, 16, 7, 4, 5, 31, 26, 5],
+    ["ファジアーノ岡山", 24, 17, 7, 3, 7, 20, 23, -3],
+    ["浦和レッズ", 23, 17, 7, 2, 8, 26, 34, -8],
+    ["京都サンガF.C.", 22, 16, 6, 4, 6, 25, 25, 0],
+    ["名古屋グランパス", 21, 17, 6, 3, 8, 18, 24, -6],
+    ["水戸ホーリーホック", 18, 17, 5, 3, 9, 16, 27, -11],
+    ["清水エスパルス", 18, 17, 5, 3, 9, 12, 26, -14],
+    ["セレッソ大阪", 18, 17, 4, 6, 7, 19, 34, -15],
+    ["ジェフユナイテッド千葉", 16, 17, 4, 4, 9, 19, 29, -10],
+    ["ガンバ大阪", 15, 16, 3, 6, 7, 18, 26, -8],
+    ["東京ヴェルディ", 15, 17, 3, 6, 8, 13, 27, -14],
+    ["V・ファーレン長崎", 14, 17, 3, 5, 9, 18, 25, -7],
+    ["アビスパ福岡", 8, 17, 2, 2, 13, 15, 29, -14],
   ]);
 });
 

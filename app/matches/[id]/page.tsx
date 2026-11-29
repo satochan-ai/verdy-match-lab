@@ -22,6 +22,8 @@ import { fukuokaViewerReview } from "@/lib/match/fukuoka-review";
 import { NagasakiResultExtras } from "@/components/match/NagasakiResultExtras";
 import { MitoFormationReview, MitoResultReview } from "@/components/match/MitoResultExtras";
 import { MitoPreContent } from "@/components/match/MitoPreContent";
+import { MachidaFormationReview, MachidaPredictionCheck, MachidaResultReview } from "@/components/match/MachidaResultExtras";
+import { MachidaPreContent } from "@/components/match/MachidaPreContent";
 import { NagoyaResultExtras } from "@/components/match/NagoyaResultExtras";
 import { ShimizuResultExtras } from "@/components/match/ShimizuResultExtras";
 import { AiGuidePanel } from "@/features/ai-guide/ui/AiGuidePanel";
@@ -45,6 +47,7 @@ export default async function MatchDetailPage({
   }
 
   const isMitoResult = match.id === "sched-mito";
+  const isMachidaResult = match.id === "sched-machida-j1";
   const displayStatus = resolveMatchStatus(match, new Date());
   // "result_pending"は表示専用の中間状態で、Match.statusへは入れない（元データのstatusのまま渡す）。
   const displayMatch =
@@ -301,6 +304,7 @@ export default async function MatchDetailPage({
             <MatchScoreboard match={displayMatch} />
             <PenaltyShootoutDetail match={displayMatch} />
             {isMitoResult && <p className="mt-2 text-center text-xs tabular-nums text-text-secondary">前半 0–0 ／ 後半 1–0</p>}
+            {isMachidaResult && <p className="mt-2 text-center text-xs tabular-nums text-text-secondary">前半 2–0 ／ 後半 2–1</p>}
           </div>
 
           <div className="mt-8 lg:col-start-1 lg:mt-6">
@@ -309,7 +313,7 @@ export default async function MatchDetailPage({
           </div>
 
           <div className="mt-8 lg:col-start-1 lg:mt-6">
-            {isMitoResult ? <MitoFormationReview /> : officialLineupsBlock}
+            {isMitoResult ? <MitoFormationReview /> : isMachidaResult ? <MachidaFormationReview /> : officialLineupsBlock}
           </div>
 
           {match.id === "sched-yokohama-fm" && (
@@ -344,8 +348,10 @@ export default async function MatchDetailPage({
             </div>
           )}
 
+          {isMachidaResult && <div className="mt-8 lg:col-start-1 lg:mt-6"><MachidaPredictionCheck /></div>}
+
           <div className="mt-10 lg:col-start-2 lg:mt-0">
-            {isMitoResult ? <MitoResultReview /> : <section className="section-reveal">
+            {isMitoResult ? <MitoResultReview /> : isMachidaResult ? <MachidaResultReview /> : <section className="section-reveal">
               <SectionHeader title="戦術軍師 β 試合総括" eyebrow="MATCH REVIEW" />
               <div className="border-y border-border bg-surface p-4">
                 <AnalysisReportView state="ready" report={getPostMatchAnalysis(match)} />
@@ -370,6 +376,13 @@ export default async function MatchDetailPage({
               </p>
             )}
           </div>
+
+          {isMachidaResult && (
+            <details className="mt-8 border border-border bg-surface p-4 lg:col-span-2">
+              <summary className="cursor-pointer text-sm font-bold">公開時の町田戦プレビュー・予想・三策を見る</summary>
+              <div className="mt-4 space-y-6"><MachidaPreContent /></div>
+            </details>
+          )}
 
           {isMitoResult && (
             <details className="mt-8 border border-border bg-surface p-4 lg:col-span-2">
