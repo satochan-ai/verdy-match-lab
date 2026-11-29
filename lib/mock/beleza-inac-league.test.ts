@@ -6,9 +6,12 @@ import {
   belezaInacSubstitutions, belezaInacStats, belezaInacActualLineup, inacLeagueActualLineup,
   belezaInacFormationPhases, inacFormationPhases, belezaInacGoalNotes,
 } from "./beleza-inac-league.ts";
-import { belezaFixtures, toBelezaSeasonHistoryEntry } from "../data/beleza-fixtures.ts";
+import { belezaFixtures as currentFixtures, toBelezaSeasonHistoryEntry } from "../data/beleza-fixtures.ts";
 import { getCategoryDetailHref } from "../data/category-match-details.ts";
 import { getLatestFinishedFixture, getNextFixture, getSeasonHistory } from "../data/fixture-selectors.ts";
+
+import { beforeChukyoResult } from "../data/beleza-inac-test-fixture.ts";
+const belezaFixtures = beforeChukyoResult(currentFixtures);
 
 test("ベレーザの最新結果と履歴は既存の第11節IDにリンクし、次戦は皇后杯", () => {
   const matchId = "beleza-next-16";
