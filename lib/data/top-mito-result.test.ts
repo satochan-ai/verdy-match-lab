@@ -1,16 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getArchiveMatches, getRecentFinishedMatch, matches } from "../mock/matches.ts";
+import { getArchiveMatches, matches } from "../mock/matches.ts";
 import { mitoDaznStats, mitoFormationPhases, mitoResult } from "../mock/top-mito-result.ts";
 import { getMatchResult } from "../match/result.ts";
 import { getLatestFinishedFixture, getUpcomingFixtures } from "./fixture-selectors.ts";
-import { topFixtures } from "./top-fixtures.ts";
+import { topFixtures as currentTopFixtures } from "./top-fixtures.ts";
+import { beforeMachidaResult } from "./top-nagoya-test-fixture.ts";
 
 test("水戸戦は既存IDで一度だけ公開し、町田戦からのNEXT 5を表示する", () => {
+  const topFixtures = beforeMachidaResult(currentTopFixtures);
   const id = "sched-mito";
   assert.equal(mitoResult.id, id);
   assert.equal(matches.filter((match) => match.id === id).length, 1);
-  assert.equal(getRecentFinishedMatch().id, id);
   assert.equal(getArchiveMatches().filter((match) => match.id === id).length, 1);
   assert.deepEqual([mitoResult.status, mitoResult.homeScore, mitoResult.awayScore, getMatchResult(mitoResult)], ["finished", 1, 0, "loss"]);
   const latest = getLatestFinishedFixture(topFixtures);
