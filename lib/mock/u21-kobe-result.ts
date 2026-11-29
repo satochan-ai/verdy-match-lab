@@ -1,5 +1,5 @@
 import type { MatchCard, MatchGoal, MatchSubstitution, OfficialMatchRecord } from "@/types/domain";
-import type { U21OfficialLineup } from "./u21";
+import type { U21MatchReport, U21OfficialLineup } from "./u21";
 
 /**
  * 2026-11-29 U-21 Jリーグ 交流戦ラウンド 第3節（東京V 1-3 神戸）。
@@ -110,3 +110,33 @@ export const u21KobeStats = [
 
 /** 観戦メモ値（前半）。シュート・オフサイド・CKの順。 */
 export const u21KobeFirstHalfStats = { home: [2, 2, 0], away: [3, 0, 1] };
+
+const [fhHome, fhAway] = [u21KobeFirstHalfStats.home, u21KobeFirstHalfStats.away];
+
+/** 試合詳細のレポート。レビュー・編集部の見方は編集コンテンツ、スタッツ・アシストは観戦メモ値。 */
+export const u21KobeReport: U21MatchReport = {
+  homeTeamName: home,
+  goals: u21KobeGoals,
+  stats: {
+    title: "スタッツ（観戦メモ）",
+    homeLabel: "東京V",
+    awayLabel: "神戸",
+    rows: u21KobeStats,
+    note: `前半（シュート・オフサイド・CK）は東京V ${fhHome.join("・")}、神戸 ${fhAway.join("・")}。 公式ページにはこれらの数値が掲載されていない（「-」表示）ため、観戦メモの値です。フリーキック数は未掲載です。`,
+  },
+  review: {
+    title: "開始2分に先制も、後半に神戸が3得点。1-3で逆転負け",
+    paragraphs: [
+      "開始2分、仲山獅恩のFKからのこぼれ球を山田剛綺が右足で決めて東京Vが先制した。中盤の攻防が激しく、両チームとも決定機らしい決定機はないまま、1-0で前半を折り返した。",
+      "後半は神戸が攻勢を強めた。51分にポストのこぼれ球を濵﨑健斗が押し込んで同点とし、64分には伊藤湊太のクロスから、86分には大西湊太のクロスから、いずれも浦十藏がヘディングで決めて逆転・リードを広げた。",
+      "東京Vも69分の4人交代などで攻勢に出たが、神戸GKウボングの好守もあり得点できず、1-3で敗れた。",
+    ],
+    editorialView: "前半に先制した東京Vは、後半に神戸の3得点を許した。後半の3失点のうち、64分と86分はクロスからのヘディングだった。試合全体のシュート数は東京V8本、神戸9本（観戦メモ）で、数字上の差は小さかった。",
+  },
+  supplement: {
+    paragraphs: [
+      "スコア・得点者・得点時間・警告・入場者数・天候はJリーグ公式試合ページと照合しました。交代の時間・審判・アシスト・スタッツは観戦メモに基づき、公式ページでは確認できていません。東京Vのフォーメーション（4-4-2）も観戦メモに基づきます。神戸の開始時配置は未確認のため、ポジション別の掲載です。",
+    ],
+    links: [{ label: "Jリーグ公式試合ページ", href: u21KobeSources.match }],
+  },
+};

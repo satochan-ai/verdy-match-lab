@@ -51,8 +51,8 @@ import {
   u21GambaCards,
   u21GambaSubstitutions,
   u21GambaOfficialRecord,
+  u21GambaReport,
 } from "@/lib/mock/u21-gamba-result";
-import { U21GambaReport } from "@/components/match/U21GambaReport";
 
 import {
   u21KobeMatch,
@@ -62,8 +62,9 @@ import {
   u21KobeCards,
   u21KobeSubstitutions,
   u21KobeOfficialRecord,
+  u21KobeReport,
 } from "@/lib/mock/u21-kobe-result";
-import { U21KobeReport } from "@/components/match/U21KobeReport";
+import { U21MatchReport } from "@/components/match/U21MatchReport";
 
 /**
  * U-21の公式メンバー・試合記録の個別試合詳細。
@@ -245,8 +246,8 @@ export default async function U21MatchDetailPage({
       )}
 
       {isNagoya && <U21NagoyaReport />}
-      {isGamba && <U21GambaReport />}
-      {isKobe && <U21KobeReport />}
+      {isGamba && <U21MatchReport report={u21GambaReport} />}
+      {isKobe && <U21MatchReport report={u21KobeReport} />}
 
       {isFinished && (
         <MatchRecord

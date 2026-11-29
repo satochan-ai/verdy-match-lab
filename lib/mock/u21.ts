@@ -101,6 +101,28 @@ export type U21OfficialLineup = {
 };
 
 /**
+ * U-21試合詳細のレポート（得点経過・スタッツ・レビュー・補足）。
+ * 表示の違いはすべてこのデータで持ち、描画は components/match/U21MatchReport.tsx が担う。
+ */
+export type U21MatchReport = {
+  /** 得点経過のスコア計算に使うホームチーム名（goals[].team と一致させる）。 */
+  homeTeamName: string;
+  /** assist は公式記録または出典付きの観戦メモにある得点だけ設定する。 */
+  goals: MatchGoal[];
+  stats: {
+    /** 例：「公式スタッツ」「スタッツ（観戦メモ）」。出典に合わせる。 */
+    title: string;
+    homeLabel: string;
+    awayLabel: string;
+    rows: { label: string; home: number; away: number }[];
+    /** 表の下に出す注記。無い場合は表示しない。 */
+    note?: string;
+  };
+  review: { title: string; paragraphs: string[]; editorialView: string };
+  supplement: { paragraphs: string[]; links: { label: string; href: string }[] };
+};
+
+/**
  * U-21浦和レッズ 公式スタメン・控え（Jリーグ公式ラインナップ、ユーザー確認済み）。
  * formationは公式開始時配置の根拠が無いため登録しない（推測禁止。ポジション区分内の
  * 選手登録順は公式ラインナップ表示順をそのまま維持し、左右配置として並べ替えない）。
