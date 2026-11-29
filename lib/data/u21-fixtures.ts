@@ -5,6 +5,7 @@ import { u21IwataMatch, u21IwataOfficialRecord } from "../mock/u21-iwata-result.
 import { u21NagoyaMatch, u21NagoyaOfficialRecord } from "../mock/u21-nagoya-result.ts";
 
 import { u21GambaMatch, u21GambaOfficialRecord } from "../mock/u21-gamba-result.ts";
+import { u21KobeMatch, u21KobeOfficialRecord } from "../mock/u21-kobe-result.ts";
 
 const TEAM_NAME = "東京ヴェルディU-21";
 const competition = "2026/27 U-21 Jリーグ";
@@ -82,6 +83,12 @@ export const u21Fixtures: CommonFixture[] = [
       status: u21GambaMatch.status,
       score: { home: u21GambaMatch.homeScore, away: u21GambaMatch.awayScore },
       sourceUrl: u21GambaOfficialRecord.sourceUrl,
+    } : {}),
+    ...(fixture.id === u21KobeMatch.id ? {
+      detailMatchId: u21KobeMatch.id,
+      status: u21KobeMatch.status,
+      score: { home: u21KobeMatch.homeScore, away: u21KobeMatch.awayScore },
+      sourceUrl: u21KobeOfficialRecord.sourceUrl,
     } : {}),
     ...(fixture.id === u21NagoyaMatch.id ? {
       detailMatchId: u21NagoyaMatch.id,
