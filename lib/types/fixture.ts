@@ -11,11 +11,13 @@ export type CommonFixture = {
   opponentName: string;
   competition: { name: string; round?: string };
   kickoffAt?: string;
+  /** é–‹å§‹æ™‚åˆ»ãŒæœªç™ºè¡¨ã§æ—¥ä»˜ã®ã¿ç¢ºå®šã—ã¦ã„ã‚‹å ´åˆã®JSTæ—¥ä»˜ã€‚ */
+  kickoffDate?: string;
   kickoffStatus: KickoffStatus;
   dateLabel?: string;
   venue?: string;
   isHome: boolean;
-  /** ‘Îí‡‚ÍˆÛ‚µAHOME/AWAY‚Ì•\¦‚¾‚¯‚ğÈ—ª‚·‚éB */
+  /** ï¿½Îí‡ï¿½ÍˆÛï¿½ï¿½ï¿½ï¿½AHOME/AWAYï¿½Ì•\ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È—ï¿½ï¿½ï¿½ï¿½ï¿½B */
   hideHomeAwayLabel?: boolean;
   status: FixtureStatus;
   score?: FixtureScore;

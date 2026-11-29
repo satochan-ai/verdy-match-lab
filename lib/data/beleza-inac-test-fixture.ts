@@ -5,7 +5,7 @@ import type { CommonFixture } from "../types/fixture";
 export function beforeChukyoResult(fixtures: CommonFixture[]): CommonFixture[] {
   return fixtures.filter((fixture) => !["beleza-empress-2026-3", "beleza-league-2026-13", "beleza-league-2026-14", "beleza-kracie-2026-7"].includes(fixture.id)).map((fixture) => fixture.id === "beleza-empress-2026-2" ? {
     ...fixture, kickoffAt: "2026-11-28T14:00:00+09:00", status: "scheduled", score: undefined, detailMatchId: undefined,
-  } : fixture.id === "beleza-league-2026-12" ? { ...fixture, dateLabel: "2027.02.06 or 02.07（開催日未定）", sourceUrl: "https://www.verdy.co.jp/beleza/news/15003" } : fixture);
+  } : fixture.id === "beleza-league-2026-12" ? { ...fixture, kickoffDate: undefined, dateLabel: "2027.02.06 or 02.07（開催日未定）", sourceUrl: "https://www.verdy.co.jp/beleza/news/15003" } : fixture);
 }
 
 export function beforeBelezaInacResult(fixtures: CommonFixture[]): CommonFixture[] {

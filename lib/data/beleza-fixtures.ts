@@ -102,25 +102,25 @@ export const belezaFixtures: CommonFixture[] = [
     // 公式日程は日付を掲載。開始時刻・会場は未発表。
     id: "beleza-league-2026-12", category: "beleza", teamName: belezaTeam.name,
     opponentName: "ジェフユナイテッド市原・千葉レディース", competition: { name: "2026/27 WEリーグ", round: "第12節" },
-    kickoffStatus: "date_range", dateLabel: "2027.02.06（開始時刻未定）",
+    kickoffStatus: "date_range", kickoffDate: "2027-02-06", dateLabel: "2027.02.06（開始時刻未定）",
     isHome: false, status: "scheduled", sourceUrl: "https://www.verdy.co.jp/beleza/match/schedule/2026",
   },
   {
     id: "beleza-league-2026-13", category: "beleza", teamName: belezaTeam.name,
     opponentName: "AC長野パルセイロ・レディース", competition: { name: "2026/27 WEリーグ", round: "第13節" },
-    kickoffStatus: "date_range", dateLabel: "2027.02.13（開始時刻未定）", isHome: true, status: "scheduled",
+    kickoffStatus: "date_range", kickoffDate: "2027-02-13", dateLabel: "2027.02.13（開始時刻未定）", isHome: true, status: "scheduled",
     sourceUrl: "https://www.verdy.co.jp/beleza/match/schedule/2026",
   },
   {
     id: "beleza-league-2026-14", category: "beleza", teamName: belezaTeam.name,
     opponentName: "ちふれASエルフェン埼玉", competition: { name: "2026/27 WEリーグ", round: "第14節" },
-    kickoffStatus: "date_range", dateLabel: "2027.02.20（開始時刻未定）", isHome: false, status: "scheduled",
+    kickoffStatus: "date_range", kickoffDate: "2027-02-20", dateLabel: "2027.02.20（開始時刻未定）", isHome: false, status: "scheduled",
     sourceUrl: "https://www.verdy.co.jp/beleza/match/schedule/2026",
   },
   {
     id: "beleza-kracie-2026-7", category: "beleza", teamName: belezaTeam.name,
     opponentName: "ノジマステラ神奈川相模原", competition: { name: "2026/27 WEリーグ クラシエカップ", round: "第7節" },
-    kickoffStatus: "date_range", dateLabel: "2027.02.27（開始時刻未定）", isHome: false, status: "scheduled",
+    kickoffStatus: "date_range", kickoffDate: "2027-02-27", dateLabel: "2027.02.27（開始時刻未定）", isHome: false, status: "scheduled",
     sourceUrl: "https://www.verdy.co.jp/beleza/match/schedule/2026",
   },
   ...belezaUpcomingMatches.slice(1).map((fixture, index) => ({

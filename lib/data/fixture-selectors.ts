@@ -16,7 +16,11 @@ const orderedUpcoming = (fixtures: readonly CommonFixture[], now: Date) => {
       ? resolveMatchStatus({ status: "scheduled", kickoffAt: fixture.kickoffAt }, now)
       : fixture.status;
     if (resolvedStatus === "scheduled" && fixture.kickoffStatus === "confirmed" && time !== undefined && time > now.getTime()) confirmed.push({ fixture, time, index });
-    else if (pending(fixture)) pendingFixtures.push({ fixture, index });
+    else if (pending(fixture) && fixture.kickoffDate) {
+      // 時刻未定の確定日付はJSTの当日末まで候補に残し、既知の日程順に並べる。
+      const dayStart = timeOf(`${fixture.kickoffDate}T00:00:00+09:00`);
+      if (dayStart !== undefined && dayStart + 86400000 > now.getTime()) confirmed.push({ fixture, time: dayStart, index });
+    } else if (pending(fixture)) pendingFixtures.push({ fixture, index });
   });
   confirmed.sort((a, b) => a.time - b.time || a.index - b.index);
   return [...confirmed.map((item) => item.fixture), ...pendingFixtures.map((item) => item.fixture)];

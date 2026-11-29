@@ -29,3 +29,10 @@ test("皇后杯の結果と次戦を既存IDから表示し、リーグ成績と
   assert.equal(league.reduce((sum, f) => sum + (f.isHome ? f.score!.home : f.score!.away), 0), own.goalsFor);
   assert.equal(league.reduce((sum, f) => sum + (f.isHome ? f.score!.away : f.score!.home), 0), own.goalsAgainst);
 });
+
+test("開始時刻未定の日付は他大会の確定日時と順に並び、日付経過後に除外する", () => {
+  const dayOnly = belezaFixtures.find((f) => f.id === "beleza-league-2026-12")!;
+  const later = { ...dayOnly, id: "confirmed-later", kickoffStatus: "confirmed" as const, kickoffAt: "2027-02-07T12:00:00+09:00", kickoffDate: undefined };
+  assert.equal(getNextFixture([later, dayOnly], new Date("2027-02-06T12:00:00+09:00"))?.id, dayOnly.id);
+  assert.equal(getNextFixture([later, dayOnly], new Date("2027-02-07T00:00:00+09:00"))?.id, later.id);
+});
