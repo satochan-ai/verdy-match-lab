@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { belezaFixtures } from "../data/beleza-fixtures.ts";
-import { getLatestFinishedFixture, getNextFixture, getSeasonHistory } from "../data/fixture-selectors.ts";
+import { getLatestFinishedFixture, getNextFixture, getSeasonHistory, getUpcomingFixtures } from "../data/fixture-selectors.ts";
 import { getCategoryDetailHref } from "../data/category-match-details.ts";
 import { weLeagueStandings } from "./beleza-standings.ts";
 import { chukyoMatch, chukyoHalfScores, chukyoGoals, chukyoSubstitutions, chukyoBelezaLineup, chukyoOpponentLineup, chukyoStats } from "./beleza-chukyo-empress.ts";
@@ -22,6 +22,7 @@ test("皇后杯の結果と次戦を既存IDから表示し、リーグ成績と
   assert.deepEqual(chukyoStats.map((row) => [...row]), [["シュート",15,2],["CK",5,0],["直接FK",3,2],["間接FK",0,8],["オフサイドによる間接FK",0,8],["PK",0,0]]);
   const next = getNextFixture(belezaFixtures, new Date("2026-11-29T12:00:00+09:00"))!;
   assert.deepEqual([next.id, next.opponentName, next.kickoffAt, next.venue], ["beleza-empress-2026-3", "セレッソ大阪ヤンマーレディース", "2026-12-06T13:00:00+09:00", "テクノポート福井スタジアム"]);
+  assert.deepEqual(getUpcomingFixtures(belezaFixtures, new Date("2026-11-29T12:00:00+09:00"), 5).map((f) => f.id), ["beleza-empress-2026-3", "beleza-league-2026-12", "beleza-league-2026-13", "beleza-league-2026-14", "beleza-kracie-2026-7"]);
   const league = history.filter((f) => f.competition.name === "2026/27 WEリーグ");
   const own = weLeagueStandings.entries.find((e) => e.teamName === match.teamName)!;
   assert.equal(league.length, own.played);

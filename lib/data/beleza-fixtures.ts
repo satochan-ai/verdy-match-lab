@@ -99,11 +99,29 @@ export const belezaFixtures: CommonFixture[] = [
     sourceUrl: "https://www.verdy.co.jp/beleza/match/schedule/2026",
   },
   {
-    // 開催候補日であり、正式な開催日・キックオフ・会場は未定。
+    // 公式日程は日付を掲載。開始時刻・会場は未発表。
     id: "beleza-league-2026-12", category: "beleza", teamName: belezaTeam.name,
     opponentName: "ジェフユナイテッド市原・千葉レディース", competition: { name: "2026/27 WEリーグ", round: "第12節" },
-    kickoffStatus: "date_range", dateLabel: "2027.02.06 or 02.07（開催日未定）",
-    isHome: false, status: "scheduled", sourceUrl: "https://www.verdy.co.jp/beleza/news/15003",
+    kickoffStatus: "date_range", dateLabel: "2027.02.06（開始時刻未定）",
+    isHome: false, status: "scheduled", sourceUrl: "https://www.verdy.co.jp/beleza/match/schedule/2026",
+  },
+  {
+    id: "beleza-league-2026-13", category: "beleza", teamName: belezaTeam.name,
+    opponentName: "AC長野パルセイロ・レディース", competition: { name: "2026/27 WEリーグ", round: "第13節" },
+    kickoffStatus: "date_range", dateLabel: "2027.02.13（開始時刻未定）", isHome: true, status: "scheduled",
+    sourceUrl: "https://www.verdy.co.jp/beleza/match/schedule/2026",
+  },
+  {
+    id: "beleza-league-2026-14", category: "beleza", teamName: belezaTeam.name,
+    opponentName: "ちふれASエルフェン埼玉", competition: { name: "2026/27 WEリーグ", round: "第14節" },
+    kickoffStatus: "date_range", dateLabel: "2027.02.20（開始時刻未定）", isHome: false, status: "scheduled",
+    sourceUrl: "https://www.verdy.co.jp/beleza/match/schedule/2026",
+  },
+  {
+    id: "beleza-kracie-2026-7", category: "beleza", teamName: belezaTeam.name,
+    opponentName: "ノジマステラ神奈川相模原", competition: { name: "2026/27 WEリーグ クラシエカップ", round: "第7節" },
+    kickoffStatus: "date_range", dateLabel: "2027.02.27（開始時刻未定）", isHome: false, status: "scheduled",
+    sourceUrl: "https://www.verdy.co.jp/beleza/match/schedule/2026",
   },
   ...belezaUpcomingMatches.slice(1).map((fixture, index) => ({
     id: fixture.id, category: "beleza" as const, teamName: belezaTeam.name, opponentName: fixture.opponentName,
