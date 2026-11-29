@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { getCategoryDetailHref } from "./category-match-details.ts";
 import { getLatestFinishedFixture, getNextFixture, getSeasonHistory, getUpcomingFixtures } from "./fixture-selectors.ts";
-import { toU21SeasonHistoryEntry, u21Fixtures } from "./u21-fixtures.ts";
+import { toU21SeasonHistoryEntry, u21Fixtures as currentU21Fixtures } from "./u21-fixtures.ts";
 import { u21UpcomingMatches } from "../mock/u21.ts";
 import {
   u21GambaAwayOfficialLineup as away,
@@ -14,6 +14,9 @@ import {
   u21GambaStats as stats,
   u21GambaSubstitutions as substitutions,
 } from "../mock/u21-gamba-result.ts";
+
+// 神戸戦（u21-next-7）の結果登録前（G大阪戦終了直後）の状態を再現する。
+const u21Fixtures = currentU21Fixtures.map(f => f.id === "u21-next-7" ? { ...f, status: "scheduled" as const, score: undefined, detailMatchId: undefined } : f);
 
 test("G Osaka reuses its fixture and advances LAST, history, and NEXT to the correct matches", () => {
   const id = "u21-next-6";
@@ -40,7 +43,7 @@ test("G Osaka reuses its fixture and advances LAST, history, and NEXT to the cor
   assert.deepEqual([entry.homeTeamName, entry.awayTeamName, entry.result], ["U-21ガンバ大阪", "東京ヴェルディU-21", "win"]);
   assert.equal(getCategoryDetailHref("u21", entry.detailMatchId), "/u21/matches/u21-next-6");
   assert.equal(getCategoryDetailHref("u21", "u21-next-5"), "/u21/matches/u21-next-5");
-  assert.equal(getCategoryDetailHref("u21", "u21-next-7"), undefined);
+  assert.equal(getCategoryDetailHref("u21", "u21-next-8"), undefined);
   assert.equal(getCategoryDetailHref("beleza", id), undefined);
 
   const next = getNextFixture(u21Fixtures, now);

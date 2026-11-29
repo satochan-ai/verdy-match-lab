@@ -94,8 +94,32 @@ type U21PositionGroups = {
 };
 
 export type U21OfficialLineup = {
+  /** 開始時フォーメーション。公式に無い場合は観戦メモ等の出典を括弧で付け、無ければ未設定。 */
+  formation?: string;
   starters: U21PositionGroups;
   bench: U21PositionGroups;
+};
+
+/**
+ * U-21試合詳細のレポート（得点経過・スタッツ・レビュー・補足）。
+ * 表示の違いはすべてこのデータで持ち、描画は components/match/U21MatchReport.tsx が担う。
+ */
+export type U21MatchReport = {
+  /** 得点経過のスコア計算に使うホームチーム名（goals[].team と一致させる）。 */
+  homeTeamName: string;
+  /** assist は公式記録または出典付きの観戦メモにある得点だけ設定する。 */
+  goals: MatchGoal[];
+  stats: {
+    /** 例：「公式スタッツ」「スタッツ（観戦メモ）」。出典に合わせる。 */
+    title: string;
+    homeLabel: string;
+    awayLabel: string;
+    rows: { label: string; home: number; away: number }[];
+    /** 表の下に出す注記。無い場合は表示しない。 */
+    note?: string;
+  };
+  review: { title: string; paragraphs: string[]; editorialView: string };
+  supplement: { paragraphs: string[]; links: { label: string; href: string }[] };
 };
 
 /**

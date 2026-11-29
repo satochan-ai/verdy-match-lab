@@ -51,8 +51,20 @@ import {
   u21GambaCards,
   u21GambaSubstitutions,
   u21GambaOfficialRecord,
+  u21GambaReport,
 } from "@/lib/mock/u21-gamba-result";
-import { U21GambaReport } from "@/components/match/U21GambaReport";
+
+import {
+  u21KobeMatch,
+  u21KobeHomeOfficialLineup,
+  u21KobeAwayOfficialLineup,
+  u21KobeGoals,
+  u21KobeCards,
+  u21KobeSubstitutions,
+  u21KobeOfficialRecord,
+  u21KobeReport,
+} from "@/lib/mock/u21-kobe-result";
+import { U21MatchReport } from "@/components/match/U21MatchReport";
 
 /**
  * U-21の公式メンバー・試合記録の個別試合詳細。
@@ -86,14 +98,15 @@ export default async function U21MatchDetailPage({
   const isIwata = id === u21IwataMatch.id;
   const isNagoya = id === u21NagoyaMatch.id;
   const isGamba = id === u21GambaMatch.id;
-  const wrapTeamNames = isNagoya || isGamba;
-  const match = isGamba ? u21GambaMatch : isNagoya ? u21NagoyaMatch : isIwata ? u21IwataMatch : isKawasaki ? u21KawasakiMatch : isShimizu ? u21ShimizuMatch : isFctokyo ? u21Match1 : u21Match;
-  const homeLineup = isGamba ? u21GambaHomeOfficialLineup : isNagoya ? u21NagoyaHomeOfficialLineup : isIwata ? u21IwataHomeOfficialLineup : isKawasaki ? u21KawasakiHomeOfficialLineup : isShimizu ? u21ShimizuHomeOfficialLineup : isFctokyo ? u21Match1HomeOfficialLineup : u21HomeOfficialLineup;
-  const awayLineup = isGamba ? u21GambaAwayOfficialLineup : isNagoya ? u21NagoyaAwayOfficialLineup : isIwata ? u21IwataAwayOfficialLineup : isKawasaki ? u21KawasakiAwayOfficialLineup : isShimizu ? u21ShimizuAwayOfficialLineup : isFctokyo ? u21Match1AwayOfficialLineup : u21AwayOfficialLineup;
-  const goals = isGamba ? u21GambaGoals : isNagoya ? u21NagoyaGoals : isIwata ? u21IwataGoals : isKawasaki ? u21KawasakiGoals : isFctokyo ? u21Match1Goals : isShimizu ? u21ShimizuGoals : u21Goals;
-  const cards = isGamba ? u21GambaCards : isNagoya ? u21NagoyaCards : isIwata ? u21IwataCards : isKawasaki ? u21KawasakiCards : isFctokyo ? u21Match1Cards : isShimizu ? [] : u21Cards;
-  const substitutions = isGamba ? u21GambaSubstitutions : isNagoya ? u21NagoyaSubstitutions : isIwata ? u21IwataSubstitutions : isKawasaki ? u21KawasakiSubstitutions : isFctokyo ? u21Match1Substitutions : isShimizu ? u21ShimizuSubstitutions : u21Substitutions;
-  const officialRecord = isGamba ? u21GambaOfficialRecord : isNagoya ? u21NagoyaOfficialRecord : isIwata ? u21IwataOfficialRecord : isKawasaki ? u21KawasakiOfficialRecord : isFctokyo ? u21Match1OfficialRecord : isShimizu ? u21ShimizuOfficialRecord : u21OfficialRecord;
+  const isKobe = id === u21KobeMatch.id;
+  const wrapTeamNames = isNagoya || isGamba || isKobe;
+  const match = isKobe ? u21KobeMatch : isGamba ? u21GambaMatch : isNagoya ? u21NagoyaMatch : isIwata ? u21IwataMatch : isKawasaki ? u21KawasakiMatch : isShimizu ? u21ShimizuMatch : isFctokyo ? u21Match1 : u21Match;
+  const homeLineup = isKobe ? u21KobeHomeOfficialLineup : isGamba ? u21GambaHomeOfficialLineup : isNagoya ? u21NagoyaHomeOfficialLineup : isIwata ? u21IwataHomeOfficialLineup : isKawasaki ? u21KawasakiHomeOfficialLineup : isShimizu ? u21ShimizuHomeOfficialLineup : isFctokyo ? u21Match1HomeOfficialLineup : u21HomeOfficialLineup;
+  const awayLineup = isKobe ? u21KobeAwayOfficialLineup : isGamba ? u21GambaAwayOfficialLineup : isNagoya ? u21NagoyaAwayOfficialLineup : isIwata ? u21IwataAwayOfficialLineup : isKawasaki ? u21KawasakiAwayOfficialLineup : isShimizu ? u21ShimizuAwayOfficialLineup : isFctokyo ? u21Match1AwayOfficialLineup : u21AwayOfficialLineup;
+  const goals = isKobe ? u21KobeGoals : isGamba ? u21GambaGoals : isNagoya ? u21NagoyaGoals : isIwata ? u21IwataGoals : isKawasaki ? u21KawasakiGoals : isFctokyo ? u21Match1Goals : isShimizu ? u21ShimizuGoals : u21Goals;
+  const cards = isKobe ? u21KobeCards : isGamba ? u21GambaCards : isNagoya ? u21NagoyaCards : isIwata ? u21IwataCards : isKawasaki ? u21KawasakiCards : isFctokyo ? u21Match1Cards : isShimizu ? [] : u21Cards;
+  const substitutions = isKobe ? u21KobeSubstitutions : isGamba ? u21GambaSubstitutions : isNagoya ? u21NagoyaSubstitutions : isIwata ? u21IwataSubstitutions : isKawasaki ? u21KawasakiSubstitutions : isFctokyo ? u21Match1Substitutions : isShimizu ? u21ShimizuSubstitutions : u21Substitutions;
+  const officialRecord = isKobe ? u21KobeOfficialRecord : isGamba ? u21GambaOfficialRecord : isNagoya ? u21NagoyaOfficialRecord : isIwata ? u21IwataOfficialRecord : isKawasaki ? u21KawasakiOfficialRecord : isFctokyo ? u21Match1OfficialRecord : isShimizu ? u21ShimizuOfficialRecord : u21OfficialRecord;
 
   const displayStatus = resolveMatchStatus(match, new Date());
   const statusLabel = {
@@ -233,7 +246,8 @@ export default async function U21MatchDetailPage({
       )}
 
       {isNagoya && <U21NagoyaReport />}
-      {isGamba && <U21GambaReport />}
+      {isGamba && <U21MatchReport report={u21GambaReport} />}
+      {isKobe && <U21MatchReport report={u21KobeReport} />}
 
       {isFinished && (
         <MatchRecord
