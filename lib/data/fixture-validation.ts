@@ -15,6 +15,7 @@ export const validateFixture = (fixture: CommonFixture): FixtureValidationError[
   if (!kickoffStatuses.has(fixture.kickoffStatus)) add("kickoffStatus", "kickoffStatus is invalid");
   if (!statuses.has(fixture.status)) add("status", "status is invalid");
   if (fixture.kickoffAt !== undefined && Number.isNaN(Date.parse(fixture.kickoffAt))) add("kickoffAt", "kickoffAt must be a valid date");
+  if (fixture.kickoffDate !== undefined && (!/^\d{4}-\d{2}-\d{2}$/.test(fixture.kickoffDate) || Number.isNaN(Date.parse(`${fixture.kickoffDate}T00:00:00+09:00`)))) add("kickoffDate", "kickoffDate must be a valid JST date");
   if (fixture.kickoffStatus === "confirmed" && fixture.kickoffAt === undefined) add("kickoffAt", "confirmed kickoff requires kickoffAt");
   if (fixture.kickoffStatus !== "confirmed" && fixture.kickoffAt !== undefined) add("kickoffAt", "non-confirmed kickoff must not have kickoffAt");
   if (fixture.score && (!Number.isInteger(fixture.score.home) || fixture.score.home < 0 || !Number.isInteger(fixture.score.away) || fixture.score.away < 0)) add("score", "score must contain non-negative integers");

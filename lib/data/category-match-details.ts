@@ -1,3 +1,4 @@
+import { chukyoMatch } from "../mock/beleza-chukyo-empress.ts";
 import { belezaMatch, belezaMatch1, belezaMatch2, belezaMatch3, belezaMatch4, belezaMatch5, belezaElfenMatch, belezaUrawaCupMatch, belezaReginaMatch } from "../mock/beleza.ts";
 import { u21Match, u21Match1, u21ShimizuMatch, u21KawasakiMatch } from "../mock/u21.ts";
 import { u21IwataMatch } from "../mock/u21-iwata-result.ts";
@@ -16,7 +17,7 @@ import { u21KobeMatch } from "../mock/u21-kobe-result.ts";
 
 // 詳細ルートが描画できる登録データを正本とし、一覧の任意IDは受け付けない。
 const details = {
-  beleza: [belezaMatch, belezaMatch1, belezaMatch2, belezaMatch3, belezaMatch4, belezaMatch5, belezaElfenMatch, belezaUrawaCupMatch, belezaReginaMatch, belezaReginaLeagueMatch, belezaElfenLeagueMatch, belezaCerezoLeagueMatch, belezaOmiyaLeagueMatch, belezaStellaLeagueMatch, belezaNiigataLeagueMatch, belezaSendaiLeagueMatch, belezaInacLeagueMatch],
+  beleza: [chukyoMatch, belezaMatch, belezaMatch1, belezaMatch2, belezaMatch3, belezaMatch4, belezaMatch5, belezaElfenMatch, belezaUrawaCupMatch, belezaReginaMatch, belezaReginaLeagueMatch, belezaElfenLeagueMatch, belezaCerezoLeagueMatch, belezaOmiyaLeagueMatch, belezaStellaLeagueMatch, belezaNiigataLeagueMatch, belezaSendaiLeagueMatch, belezaInacLeagueMatch],
   u21: [u21Match, u21Match1, u21ShimizuMatch, u21KawasakiMatch, u21IwataMatch, u21NagoyaMatch, u21GambaMatch, u21KobeMatch],
 };
 
