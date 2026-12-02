@@ -1,3 +1,4 @@
+import { KyotoRunningData } from "@/components/match/KyotoRunningData";
 import { PredictionPitch } from "@/components/match/PredictionPitch";
 import { StrategyList } from "@/components/match/StrategyList";
 import { Sources } from "@/components/match/YokohamaFmPreContent";
@@ -24,6 +25,7 @@ export function KyotoPreContent() {
    <p>京都のシーズン25失点のうちクロス6、こぼれ球6、セットプレー5で計17失点（68%）。残りはドリブル3、その他2、PK・直接FK・スルーパス各1。</p>
    <p className="text-sm text-text-secondary">xGはFootball LABの試合別値の合計。既存の公式・DAZN等の試合データとは集計基準が異なる。</p>
   </section>
+  <KyotoRunningData />
   <section><StrategyList strategies={kyotoStrategies} title="京都戦 軍師の三策" /><p className="text-sm">当サイトの独自分析・提案です。</p></section>
   <section className="space-y-3"><SectionHeader title="両チーム予想スタメン" eyebrow="PREDICTED LINEUP" />
    <p>独自予想であり公式スタメンではありません。攻撃方向は上、各行は左から右です。</p>
