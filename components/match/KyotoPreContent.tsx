@@ -1,3 +1,4 @@
+import { KyotoKeysToVictory } from "@/components/match/KyotoKeysToVictory";
 import { KyotoRunningData } from "@/components/match/KyotoRunningData";
 import { PredictionPitch } from "@/components/match/PredictionPitch";
 import { StrategyList } from "@/components/match/StrategyList";
@@ -27,6 +28,7 @@ export function KyotoPreContent() {
   </section>
   <KyotoRunningData />
   <section><StrategyList strategies={kyotoStrategies} title="京都戦 軍師の三策" /><p className="text-sm">当サイトの独自分析・提案です。</p></section>
+  <KyotoKeysToVictory />
   <section className="space-y-3"><SectionHeader title="両チーム予想スタメン" eyebrow="PREDICTED LINEUP" />
    <p>独自予想であり公式スタメンではありません。攻撃方向は上、各行は左から右です。</p>
    <div className="grid gap-6 lg:grid-cols-2">
