@@ -37,11 +37,9 @@ export function KyotoPreContent() {
    <p>別案：染野唯月が医学的に出場可能と判断された場合は染野・一美の2トップ、熊取谷が右MF。白井亮丞の先発も選択肢。川村楽人はTOPメンバー入りが確認された場合の左MF候補。</p>
   </section>
   <section className="space-y-3"><SectionHeader title="注目マッチアップ" eyebrow="KEY MATCHUPS" /><p>福田・溝口・平川 vs 新井晴樹・佐藤響／熊取谷・一美 vs 京都3バック／林・佐古 vs エリアス</p></section>
-  <section className="space-y-3"><SectionHeader title="AIスコア予想" eyebrow="SCORE PREDICTION" />
-   <p><strong>Muse：東京V 1–1 京都</strong>｜京都の得点がxGを上回る状況とタイ遠征明けの日程を考慮。</p>
-   <p><strong>ChatGPT：東京V 0–2 京都</strong>｜東京Vの決定機不足、京都の得点力、東京Vのクロス対応を重視。</p>
-   <p>いずれも独自の見立てで、確率モデルは使用していません。選手の出場可否、当日の配置、移動による個々の影響は未確認です。</p>
-   <h3 className="font-bold">情報源・未確認事項</h3><Sources sources={[{label:"Jリーグ公式 試合情報",url:"https://www.jleague.jp/match/j1/2026/120504/"},{label:"Jリーグ公式 京都対C大阪",url:"https://www.jleague.jp/match/j1/2026/112807/lineup/"},{label:"Football LAB 東京V",url:"https://www.football-lab.jp/tk-v/preview"},{label:"Football LAB 京都",url:"https://www.football-lab.jp/kyot/preview"}]} />
+  <section className="space-y-3" aria-label="京都戦 情報源・未確認事項"><SectionHeader title="情報源・未確認事項" eyebrow="SOURCES / UNCONFIRMED" />
+   <p>選手の出場可否、当日の配置、移動による個々の影響は未確認です。</p>
+   <Sources sources={[{label:"Jリーグ公式 試合情報",url:"https://www.jleague.jp/match/j1/2026/120504/"},{label:"Jリーグ公式 京都対C大阪",url:"https://www.jleague.jp/match/j1/2026/112807/lineup/"},{label:"Football LAB 東京V",url:"https://www.football-lab.jp/tk-v/preview"},{label:"Football LAB 京都",url:"https://www.football-lab.jp/kyot/preview"}]} />
   </section>
  </div>;
 }
