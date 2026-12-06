@@ -1,3 +1,4 @@
+import { empressCerezoMatch, empressCerezoHalfScores, empressCerezoGoals, empressCerezoCards, empressCerezoSubstitutions, empressCerezoOpponentLineup, empressCerezoBelezaLineup, empressCerezoOfficialRecord, empressCerezoStats } from "@/lib/mock/beleza-cerezo-empress";
 import { chukyoMatch, chukyoTeam, chukyoHalfScores, chukyoGoals, chukyoSubstitutions, chukyoBelezaLineup, chukyoOpponentLineup, chukyoOfficialRecord, chukyoStats } from "@/lib/mock/beleza-chukyo-empress";
 import type { Metadata } from "next";
 import { FormationPhasePicker } from "@/components/match/FormationPhasePicker";
@@ -173,6 +174,7 @@ export default async function BelezaMatchDetailPage({
   const { id } = await params;
   if (!getCategoryDetailHref("beleza", id)) notFound();
 
+  if (id === empressCerezoMatch.id) return <BelezaEmpressCerezoDetail />;
   if (id === chukyoMatch.id) return <BelezaChukyoDetail />;
   if (id === belezaInacLeagueMatch.id) return <BelezaInacLeagueDetail />;
   if (id === belezaSendaiLeagueMatch.id) return <BelezaSendaiLeagueDetail />;
@@ -1461,4 +1463,30 @@ function BelezaChukyoDetail() {
       </section>
     </div>
   );
+}
+
+function BelezaEmpressCerezoDetail() {
+  const match = empressCerezoMatch;
+  return <div className="space-y-8 pb-4">
+    <Link href="/beleza" className="text-[13px] font-bold text-deep-green">← 戻る</Link>
+    <h1 className="text-[15px] font-bold text-text-primary">試合終了（延長戦）</h1>
+    <ArchivedMatchHero competition={match.competition} dateLabel={match.dateLabel} resultLabel="win"
+      homeTeamName={match.homeTeamName} awayTeamName={match.awayTeamName} homeScore={match.homeScore} awayScore={match.awayScore}
+      kickoffLabel="13:00" hideHomeAwayLabel venue={match.venue} halfScores={empressCerezoHalfScores} goals={empressCerezoGoals} />
+    <p className="text-[12px] text-text-secondary">延長前半 0-0 ／ 延長後半 0-1。延長戦の末、ベレーザが準々決勝へ進出。</p>
+    <BelezaLiveOfficialLineups belezaTeam={belezaTeam} belezaLineup={empressCerezoBelezaLineup} opponentTeam={cerezoOsakaYanmarTeam}
+      opponentLineup={empressCerezoOpponentLineup} caption="JFA公式記録の登録ポジションによる先発・控えです。布陣と左右順は未確認です。" />
+    <p className="text-[13px] text-text-secondary">監督：セレッソ 松田 岳夫 ／ ベレーザ 楠瀬 直木</p>
+    <MatchRecord homeTeamName={match.homeTeamName} awayTeamName={match.awayTeamName} goals={empressCerezoGoals} cards={empressCerezoCards}
+      substitutions={empressCerezoSubstitutions} officialRecord={empressCerezoOfficialRecord} officialSourceLabel="JFA公式記録PDF" />
+    <p className="text-[12px] text-text-secondary">HTはハーフタイム、延長後半開始は延長ハーフタイムの交代です。</p>
+    <section><SectionHeader title="試合スタッツ" eyebrow="MATCH STATS" />
+      <div className="border-y border-border bg-surface px-3 py-3"><p className="mb-2 text-[12px] text-text-secondary">セレッソ ／ ベレーザ</p>
+        {empressCerezoStats.map(([label, home, away]) => <div key={label} className="flex justify-between gap-3 border-b border-border py-1.5 text-[13px] last:border-b-0"><span>{label}</span><span className="tabular-nums">{home} ／ {away}</span></div>)}
+      </div><p className="mt-2 text-[11px] text-text-secondary">延長を含むJFA公式記録のチーム合計。オフサイドは間接FKの内数です。</p></section>
+    <section className="space-y-3"><SectionHeader title="延長戦を制し準々決勝へ" eyebrow="MATCH REVIEW" />
+      <p className="text-[14px] leading-relaxed text-text-primary">28分に荻久保優里が先制。71分に塩越柚歩が追いつき、延長後半107分に氏原里穂菜が勝ち越して、ベレーザが2–1で勝利した。</p>
+      <p className="text-[12px] text-text-secondary"><a className="underline" href={match.sourceUrl}>JFA公式試合ページ</a> ／ <a className="underline" href="https://www.jfa.jp/match/empressscup_2026/schedule_result/pdf/m36.pdf">JFA公式記録PDF</a></p>
+    </section>
+  </div>;
 }

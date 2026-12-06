@@ -1,3 +1,4 @@
+import { empressCerezoMatch } from "../mock/beleza-cerezo-empress.ts";
 import { chukyoMatch } from "../mock/beleza-chukyo-empress.ts";
 import type { UpcomingFixture } from "../../types/domain";
 import { belezaOmiyaLeagueMatch } from "../mock/beleza-omiya-league.ts";
@@ -95,8 +96,16 @@ export const belezaFixtures: CommonFixture[] = [
     id: "beleza-empress-2026-3", category: "beleza", teamName: belezaTeam.name,
     opponentName: "セレッソ大阪ヤンマーレディース", competition: { name: "皇后杯 JFA 第48回全日本女子サッカー選手権大会", round: "3回戦" },
     kickoffAt: "2026-12-06T13:00:00+09:00", kickoffStatus: "confirmed", dateLabel: "12.06 SUN",
-    venue: "テクノポート福井スタジアム", isHome: true, hideHomeAwayLabel: true, status: "scheduled",
-    sourceUrl: "https://www.verdy.co.jp/beleza/match/schedule/2026",
+    venue: "テクノポート福井スタジアム", isHome: false, hideHomeAwayLabel: true, status: "finished", score: { home: 1, away: 2 }, detailMatchId: empressCerezoMatch.id,
+    sourceUrl: empressCerezoMatch.sourceUrl,
+  },
+  {
+    // JFA組合せ表 [42] と [35] の公式結果を照合。
+    id: "beleza-empress-2026-qf", category: "beleza", teamName: belezaTeam.name,
+    opponentName: "RB大宮アルディージャWOMEN", competition: { name: "皇后杯 JFA 第48回全日本女子サッカー選手権大会", round: "準々決勝" },
+    kickoffAt: "2026-12-13T14:30:00+09:00", kickoffStatus: "confirmed", dateLabel: "12.13 SUN",
+    venue: "三木総合防災公園陸上競技場", isHome: false, hideHomeAwayLabel: true, status: "scheduled",
+    sourceUrl: "https://www.jfa.jp/match/empressscup_2026/schedule_result/pdf/Tournament.pdf",
   },
   {
     // 公式日程は日付を掲載。開始時刻・会場は未発表。
@@ -213,5 +222,5 @@ export const toBelezaSeasonHistoryEntry = (fixture: CommonFixture): BelezaSeason
   const score = fixture.score!; const opponent = fixture.opponentName;
   const homeTeamName = fixture.isHome ? fixture.teamName : opponent; const awayTeamName = fixture.isHome ? opponent : fixture.teamName;
   const own = fixture.isHome ? score.home : score.away; const other = fixture.isHome ? score.away : score.home;
-  return { id: fixture.id, dateLabel: fixture.dateLabel ?? "TBD", round: fixture.competition.round ?? "", homeTeamName, awayTeamName, homeScore: score.home, awayScore: score.away, result: own === other ? "draw" : own > other ? "win" : "loss", detailMatchId: fixture.detailMatchId };
+  return { id: fixture.id, dateLabel: fixture.dateLabel ?? "TBD", round: fixture.id === "beleza-empress-2026-3" ? "皇后杯 3回戦" : fixture.competition.round ?? "", homeTeamName, awayTeamName, homeScore: score.home, awayScore: score.away, result: own === other ? "draw" : own > other ? "win" : "loss", detailMatchId: fixture.detailMatchId };
 };
