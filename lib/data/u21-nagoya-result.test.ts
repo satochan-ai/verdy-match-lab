@@ -34,7 +34,7 @@ test("cards match official minutes, counts and verified stats", () => {
 
 test("Nagoya LAST, G Osaka NEXT and all six historical results retain IDs", () => {
   const now = new Date("2026-11-01T17:00:00+09:00");
-  const afterNagoya = u21Fixtures.map(f => ["u21-next-6", "u21-next-7"].includes(f.id)
+  const afterNagoya = u21Fixtures.map(f => ["u21-next-6", "u21-next-7", "u21-next-8"].includes(f.id)
     ? { ...f, status: "scheduled" as const, score: undefined, detailMatchId: undefined }
     : f);
   assert.equal(getLatestFinishedFixture(afterNagoya)?.id,match.id);

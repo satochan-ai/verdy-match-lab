@@ -79,7 +79,7 @@ export function U21OfficialLineups({
   );
   const unconfirmedNote =
     unconfirmedNames.length === 2
-      ? "フォーメーションは公式に確認できないため掲載していません。"
+      ? (homeLineup.formationPhases || awayLineup.formationPhases ? "フォーメーションは公式に確認できません。観戦記録に基づく配置は下記に掲載しています。" : "フォーメーションは公式に確認できないため掲載していません。")
       : unconfirmedNames.length === 1
         ? `${unconfirmedNames[0]}のフォーメーションは公式に確認できないため掲載していません。`
         : "";
