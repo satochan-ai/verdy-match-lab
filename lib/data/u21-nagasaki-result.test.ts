@@ -33,6 +33,47 @@ test("公式記録の得点・選手・交代・警告・スタッツを保持�
     }
   }
   assert.equal(subs.length, 9);
-  assert.equal(home.formationPhases, undefined);
-  assert.equal(away.formationPhases, undefined);
+
+});
+
+
+test("観戦記録の全配置は左右順と公式交代に一致する", () => {
+  const expected = [
+    [home, match.homeTeamName, ["開始", "34分", "46分", "68分", "84分", "90+6分"], [
+      [[13],[5,4,3],[8,7,6,2],[18,10],[9]], [[13],[5,15,3],[8,7,6,2],[18,10],[9]],
+      [[13],[5,15,3],[8,7,6,16],[18,10],[9]], [[13],[19,15,3],[11,7,6,16],[18,10],[9]],
+      [[13],[19,15,3],[11,14,6,16],[18,10],[9]], [[13],[19,15,3],[17,14,6,16],[18,10],[9]],
+    ]],
+    [away, match.awayTeamName, ["開始", "79分", "87分", "90+6分"], [
+      [[41],[86,28,85],[30,90,42,88],[24,38],[51]], [[41],[86,28,85],[30,87,42,88],[24,38],[51]],
+      [[41],[86,28,85],[30,87,42,97],[24,38],[51]], [[41],[86,28,98],[30,87,42,97],[24,38],[51]],
+    ]],
+  ] as const;
+  for (const [lineup, team, labels, rows] of expected) {
+    const phases = lineup.formationPhases!.phases;
+    assert.deepEqual(phases.map(p => p.label), labels);
+    const roster = new Map([...Object.values(lineup.starters).flat(), ...Object.values(lineup.bench).flat()].map(p => { const [n, ...name] = p.split(" "); return [Number(n), name.join(" ")] as const; }));
+    assert.equal(roster.size, Object.values(lineup.starters).flat().length + Object.values(lineup.bench).flat().length);
+    for (const [index, phase] of phases.entries()) {
+      assert.equal(phase.formation, "3-4-2-1");
+      assert.deepEqual(phase.rows, rows[index]);
+      const players = phase.rows.flat();
+      assert.equal(players.length, 11);
+      assert.equal(new Set(players).size, 11);
+      assert.ok(players.every(n => roster.has(n)));
+      if (index === 0) { assert.deepEqual(new Set(players), new Set(Object.values(lineup.starters).flat().map(p => Number(p.split(" ")[0])))); continue; }
+      const previous = phases[index - 1].rows.flat();
+      const changes = subs.filter(s => s.team === team && s.minute.replace("'", "").replace("+", "+") === phase.label.replace("分", ""));
+      assert.ok(changes.length > 0, phase.label);
+      const expectedNames = previous.map(n => roster.get(n)!);
+      for (const change of changes) {
+        const pos = expectedNames.indexOf(change.playerOut);
+        assert.notEqual(pos, -1);
+        expectedNames[pos] = change.playerIn;
+      }
+      assert.deepEqual(players.map(n => roster.get(n)), expectedNames);
+    }
+  }
+  assert.equal(home.formationPhases!.phases[0].rows[2][0], 8);
+  assert.equal(away.formationPhases!.phases[0].rows[0][0], 41);
 });

@@ -232,6 +232,7 @@ export default async function U21MatchDetailPage({
         verdyTeamName={match.isVerdyHome ? match.homeTeamName : match.awayTeamName}
         opponentTeamName={match.isVerdyHome ? match.awayTeamName : match.homeTeamName}
         verdyLineup={match.isVerdyHome ? homeLineup : awayLineup}
+        opponentLineup={match.isVerdyHome ? awayLineup : homeLineup}
       />
 
       {isShimizu && (
