@@ -1,3 +1,4 @@
+import { KyotoFormationReview, KyotoResultReview } from "@/components/match/KyotoResultExtras";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getMatchDetail } from "@/lib/data/matches";
@@ -46,6 +47,7 @@ export default async function MatchDetailPage({
     notFound();
   }
 
+  const isKyotoResult = match.id === "sched-kyoto";
   const isMitoResult = match.id === "sched-mito";
   const isMachidaResult = match.id === "sched-machida-j1";
   const displayStatus = resolveMatchStatus(match, new Date());
@@ -303,6 +305,7 @@ export default async function MatchDetailPage({
             )}
             <MatchScoreboard match={displayMatch} />
             <PenaltyShootoutDetail match={displayMatch} />
+            {isKyotoResult && <p className="mt-2 text-center text-xs tabular-nums text-text-secondary">前半 0–0 ／ 後半 1–0</p>}
             {isMitoResult && <p className="mt-2 text-center text-xs tabular-nums text-text-secondary">前半 0–0 ／ 後半 1–0</p>}
             {isMachidaResult && <p className="mt-2 text-center text-xs tabular-nums text-text-secondary">前半 2–0 ／ 後半 2–1</p>}
           </div>
@@ -313,7 +316,7 @@ export default async function MatchDetailPage({
           </div>
 
           <div className="mt-8 lg:col-start-1 lg:mt-6">
-            {isMitoResult ? <MitoFormationReview /> : isMachidaResult ? <MachidaFormationReview /> : officialLineupsBlock}
+            {isKyotoResult ? <KyotoFormationReview /> : isMitoResult ? <MitoFormationReview /> : isMachidaResult ? <MachidaFormationReview /> : officialLineupsBlock}
           </div>
 
           {match.id === "sched-yokohama-fm" && (
@@ -351,7 +354,7 @@ export default async function MatchDetailPage({
           {isMachidaResult && <div className="mt-8 lg:col-start-1 lg:mt-6"><MachidaPredictionCheck /></div>}
 
           <div className="mt-10 lg:col-start-2 lg:mt-0">
-            {isMitoResult ? <MitoResultReview /> : isMachidaResult ? <MachidaResultReview /> : <section className="section-reveal">
+            {isKyotoResult ? <KyotoResultReview /> : isMitoResult ? <MitoResultReview /> : isMachidaResult ? <MachidaResultReview /> : <section className="section-reveal">
               <SectionHeader title="戦術軍師 β 試合総括" eyebrow="MATCH REVIEW" />
               <div className="border-y border-border bg-surface p-4">
                 <AnalysisReportView state="ready" report={getPostMatchAnalysis(match)} />

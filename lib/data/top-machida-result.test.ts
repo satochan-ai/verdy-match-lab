@@ -6,18 +6,20 @@ import { scheduleMatches } from "../mock/schedule.ts";
 import { getMatchResult } from "../match/result.ts";
 import { getLatestFinishedFixture, getUpcomingFixtures } from "./fixture-selectors.ts";
 import { validateTopFixtureConsistency } from "./top-fixture-consistency.ts";
+import { beforeKyotoResult } from "./top-nagoya-test-fixture.ts";
 import { topFixtures } from "./top-fixtures.ts";
 
 test("町田戦は既存IDで一度だけ公開し、京都戦からのNEXT 5を表示する", () => {
   const id = "sched-machida-j1";
   assert.equal(machidaResult.id, id);
   assert.equal(matches.filter((match) => match.id === id).length, 1);
-  assert.equal(getRecentFinishedMatch().id, id);
+  assert.equal(getRecentFinishedMatch().id, "sched-kyoto");
   assert.equal(getArchiveMatches().filter((match) => match.id === id).length, 1);
   assert.deepEqual([machidaResult.status, machidaResult.homeScore, machidaResult.awayScore, getMatchResult(machidaResult)], ["finished", 4, 1, "loss"]);
-  const latest = getLatestFinishedFixture(topFixtures);
+  const historicalFixtures = beforeKyotoResult(topFixtures);
+  const latest = getLatestFinishedFixture(historicalFixtures);
   assert.deepEqual([latest?.id, latest?.detailMatchId, latest?.score], [id, id, { home: 4, away: 1 }]);
-  assert.deepEqual(getUpcomingFixtures(topFixtures, new Date("2026-11-29T19:00:00+09:00")).map((fixture) => fixture.id), [
+  assert.deepEqual(getUpcomingFixtures(historicalFixtures, new Date("2026-11-29T19:00:00+09:00")).map((fixture) => fixture.id), [
     "sched-kyoto", "sched-machida-emperor", "sched-gamba-j1", "sched-kashima-away",
   ]);
   assert.deepEqual(validateTopFixtureConsistency(scheduleMatches, matches), []);
