@@ -1,0 +1,14 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { KyotoPreContent } from "@/components/match/KyotoPreContent";
+
+export default async function MatchPreviewArchive({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  if (id !== "sched-kyoto") notFound();
+  return <div className="space-y-6 pb-8">
+    <Link href="/matches/sched-kyoto" className="font-bold text-deep-green underline">← 京都戦の結果に戻る</Link>
+    <p className="text-sm">試合前に公開したプレビューの保存版です。内容は試合結果に合わせて変更していません。</p>
+    <KyotoPreContent />
+    <Link href="/matches/sched-kyoto" className="font-bold text-deep-green underline">京都戦の結果に戻る →</Link>
+  </div>;
+}

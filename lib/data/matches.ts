@@ -1,3 +1,4 @@
+import { kyotoResult } from "@/lib/mock/top-kyoto-result";
 import type { Match } from "@/types/domain";
 import type { CommonFixture } from "@/lib/types/fixture";
 import { isDbConfigured, sql } from "@/lib/db/server";
@@ -94,6 +95,7 @@ const clubAliases: ReadonlyMap<string, string> = new Map([
   ["名古屋グランパスエイト", "名古屋グランパス"],
   ["水戸", "水戸ホーリーホック"],
   ["町田", "FC町田ゼルビア"],
+  ["京都", "京都サンガF.C."],
 ]);
 
 function canonicalClubName(name: string) {
@@ -111,7 +113,7 @@ function getJstDay(kickoffAt: string) {
   return { start, end: start + dayInMs };
 }
 
-const publishedResults = [machidaResult, mitoResult, nagoyaResult];
+const publishedResults = [kyotoResult, machidaResult, mitoResult, nagoyaResult];
 
 function findPublishedResult(row: FlatMatchRow): Match | undefined {
   // JST開催日、ホーム・アウェイ、対戦相手で公式結果とDBの行を照合する。

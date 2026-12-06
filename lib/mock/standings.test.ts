@@ -9,10 +9,10 @@ test("J1 standings hold exactly 20 clubs with unique, sequential ranks 1-20", ()
   assert.equal(new Set(j1Standings.entries.map((entry) => entry.teamName)).size, 20);
 });
 
-test("東京ヴェルディの第17節成績", () => {
+test("東京ヴェルディの第18節成績", () => {
   assert.deepEqual(j1Standings.entries.find(e => e.teamName === "東京ヴェルディ"), {
-    rank: 18, teamName: "東京ヴェルディ", played: 17, wins: 3, draws: 6, losses: 8,
-    goalsFor: 13, goalsAgainst: 27, goalDifference: -14, points: 15,
+    rank: 17, teamName: "東京ヴェルディ", played: 18, wins: 4, draws: 6, losses: 8,
+    goalsFor: 14, goalsAgainst: 27, goalDifference: -13, points: 18,
   });
 });
 
@@ -26,41 +26,241 @@ test("J1 standings entries are internally consistent (points and goal difference
 
 test("J1 standings expose the official source and as-of label", () => {
   assert.equal(j1Standings.sourceUrl, "https://www.jleague.jp/j1/standings/2026-27/");
-  assert.equal(j1Standings.asOfLabel, "2026年11月29日18:15更新");
+  assert.equal(j1Standings.asOfLabel, "2026年12月6日18:10更新");
 });
 
-test("J1 standings snapshot reflects the official 11/29 18:15 update (14 clubs at 17 played, 6 at 16) and has balanced totals", () => {
+test("J1 standings snapshot reflects the official 12/6 18:10 update (14 clubs at 18 played, 6 at 17) and has balanced totals", () => {
   const entries = j1Standings.entries;
-  assert.equal(entries.filter((entry) => entry.played === 17).length, 14);
-  assert.equal(entries.filter((entry) => entry.played === 16).length, 6);
+  assert.equal(entries.filter((entry) => entry.played === 18).length, 14);
+  assert.equal(entries.filter((entry) => entry.played === 17).length, 6);
   assert.equal(entries.reduce((sum, e) => sum + e.wins, 0), entries.reduce((sum, e) => sum + e.losses, 0));
   assert.equal(entries.reduce((sum, e) => sum + e.goalsFor, 0), entries.reduce((sum, e) => sum + e.goalsAgainst, 0));
-  assert.equal(entries.find((entry) => entry.teamName === "横浜F・マリノス")?.rank, 7);
+  assert.equal(entries.find((entry) => entry.teamName === "横浜F・マリノス")?.rank, 6);
 });
 
 test("全20クラブの順位と公式成績", () => {
   assert.deepEqual(j1Standings.entries.map(e => [e.teamName, e.points, e.played, e.wins, e.draws, e.losses, e.goalsFor, e.goalsAgainst, e.goalDifference]), [
-    ["FC東京", 38, 17, 11, 5, 1, 39, 11, 28],
-    ["柏レイソル", 34, 16, 11, 1, 4, 34, 22, 12],
-    ["FC町田ゼルビア", 33, 16, 9, 6, 1, 34, 11, 23],
-    ["サンフレッチェ広島", 32, 17, 9, 5, 3, 37, 17, 20],
-    ["ヴィッセル神戸", 30, 16, 9, 3, 4, 27, 17, 10],
-    ["川崎フロンターレ", 28, 17, 8, 4, 5, 32, 27, 5],
-    ["横浜F・マリノス", 27, 17, 6, 9, 2, 26, 19, 7],
-    ["鹿島アントラーズ", 25, 16, 7, 4, 5, 31, 26, 5],
-    ["ファジアーノ岡山", 24, 17, 7, 3, 7, 20, 23, -3],
-    ["浦和レッズ", 23, 17, 7, 2, 8, 26, 34, -8],
-    ["京都サンガF.C.", 22, 16, 6, 4, 6, 25, 25, 0],
-    ["名古屋グランパス", 21, 17, 6, 3, 8, 18, 24, -6],
-    ["水戸ホーリーホック", 18, 17, 5, 3, 9, 16, 27, -11],
-    ["清水エスパルス", 18, 17, 5, 3, 9, 12, 26, -14],
-    ["セレッソ大阪", 18, 17, 4, 6, 7, 19, 34, -15],
-    ["ジェフユナイテッド千葉", 16, 17, 4, 4, 9, 19, 29, -10],
-    ["ガンバ大阪", 15, 16, 3, 6, 7, 18, 26, -8],
-    ["東京ヴェルディ", 15, 17, 3, 6, 8, 13, 27, -14],
-    ["V・ファーレン長崎", 14, 17, 3, 5, 9, 18, 25, -7],
-    ["アビスパ福岡", 8, 17, 2, 2, 13, 15, 29, -14],
-  ]);
+  [
+    "FC東京",
+    41,
+    18,
+    12,
+    5,
+    1,
+    40,
+    11,
+    29
+  ],
+  [
+    "柏レイソル",
+    37,
+    17,
+    12,
+    1,
+    4,
+    35,
+    22,
+    13
+  ],
+  [
+    "FC町田ゼルビア",
+    34,
+    17,
+    9,
+    7,
+    1,
+    35,
+    12,
+    23
+  ],
+  [
+    "ヴィッセル神戸",
+    33,
+    17,
+    10,
+    3,
+    4,
+    28,
+    17,
+    11
+  ],
+  [
+    "サンフレッチェ広島",
+    32,
+    18,
+    9,
+    5,
+    4,
+    37,
+    18,
+    19
+  ],
+  [
+    "横浜F・マリノス",
+    28,
+    18,
+    6,
+    10,
+    2,
+    26,
+    19,
+    7
+  ],
+  [
+    "川崎フロンターレ",
+    28,
+    18,
+    8,
+    4,
+    6,
+    32,
+    28,
+    4
+  ],
+  [
+    "鹿島アントラーズ",
+    25,
+    17,
+    7,
+    4,
+    6,
+    33,
+    29,
+    4
+  ],
+  [
+    "ファジアーノ岡山",
+    25,
+    18,
+    7,
+    4,
+    7,
+    21,
+    24,
+    -3
+  ],
+  [
+    "浦和レッズ",
+    24,
+    18,
+    7,
+    3,
+    8,
+    26,
+    34,
+    -8
+  ],
+  [
+    "京都サンガF.C.",
+    22,
+    17,
+    6,
+    4,
+    7,
+    25,
+    26,
+    -1
+  ],
+  [
+    "名古屋グランパス",
+    22,
+    18,
+    6,
+    4,
+    8,
+    18,
+    24,
+    -6
+  ],
+  [
+    "ジェフユナイテッド千葉",
+    19,
+    18,
+    5,
+    4,
+    9,
+    22,
+    31,
+    -9
+  ],
+  [
+    "水戸ホーリーホック",
+    19,
+    18,
+    5,
+    4,
+    9,
+    17,
+    28,
+    -11
+  ],
+  [
+    "清水エスパルス",
+    19,
+    18,
+    5,
+    4,
+    9,
+    14,
+    28,
+    -14
+  ],
+  [
+    "セレッソ大阪",
+    19,
+    18,
+    4,
+    7,
+    7,
+    20,
+    35,
+    -15
+  ],
+  [
+    "東京ヴェルディ",
+    18,
+    18,
+    4,
+    6,
+    8,
+    14,
+    27,
+    -13
+  ],
+  [
+    "ガンバ大阪",
+    16,
+    17,
+    3,
+    7,
+    7,
+    18,
+    26,
+    -8
+  ],
+  [
+    "V・ファーレン長崎",
+    15,
+    18,
+    3,
+    6,
+    9,
+    20,
+    27,
+    -7
+  ],
+  [
+    "アビスパ福岡",
+    8,
+    18,
+    2,
+    2,
+    14,
+    15,
+    30,
+    -15
+  ]
+]);
 });
 
 test("広島戦の試合前スナップショットを維持", () => {
