@@ -1478,8 +1478,8 @@ function BelezaEmpressCerezoDetail() {
       opponentLineup={empressCerezoOpponentLineup} caption="JFA公式記録の登録ポジションによる先発・控えです。布陣と左右順は未確認です。" />
     <p className="text-[13px] text-text-secondary">監督：セレッソ 松田 岳夫 ／ ベレーザ 楠瀬 直木</p>
     <MatchRecord homeTeamName={match.homeTeamName} awayTeamName={match.awayTeamName} goals={empressCerezoGoals} cards={empressCerezoCards}
-      substitutions={empressCerezoSubstitutions} officialRecord={empressCerezoOfficialRecord} officialSourceLabel="JFA公式試合ページ" />
-    <p className="text-[12px] text-text-secondary">HTはハーフタイム、延長後半開始は延長ハーフタイムの交代です。観衆は掲載していません。</p>
+      substitutions={empressCerezoSubstitutions} officialRecord={empressCerezoOfficialRecord} officialSourceLabel="JFA公式記録PDF" />
+    <p className="text-[12px] text-text-secondary">HTはハーフタイム、延長後半開始は延長ハーフタイムの交代です。</p>
     <section><SectionHeader title="試合スタッツ" eyebrow="MATCH STATS" />
       <div className="border-y border-border bg-surface px-3 py-3"><p className="mb-2 text-[12px] text-text-secondary">セレッソ ／ ベレーザ</p>
         {empressCerezoStats.map(([label, home, away]) => <div key={label} className="flex justify-between gap-3 border-b border-border py-1.5 text-[13px] last:border-b-0"><span>{label}</span><span className="tabular-nums">{home} ／ {away}</span></div>)}

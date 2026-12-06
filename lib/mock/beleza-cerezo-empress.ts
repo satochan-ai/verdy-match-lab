@@ -40,6 +40,6 @@ export const empressCerezoSubstitutions: MatchSubstitution[] = [
   { minute: "110'", team: cerezoOsakaYanmarTeam.name, playerOut: "百濃 実結香", playerIn: "北原 朱夏" },
   { minute: "113'", team: belezaTeam.name, playerOut: "塩越 柚歩", playerIn: "須長 穂乃果" },
 ];
-// 実際のキックオフ・観衆はクラブ公式で確認できていないため掲載しない。
-export const empressCerezoOfficialRecord: OfficialMatchRecord = { sourceUrl: empressCerezoMatch.sourceUrl };
+// 観衆はJFA公式記録PDFに基づく。実際のキックオフは未確認。
+export const empressCerezoOfficialRecord: OfficialMatchRecord = { attendance: 301, sourceUrl: "https://www.jfa.jp/match/empressscup_2026/schedule_result/pdf/m36.pdf" };
 export const empressCerezoStats = [["シュート", 6, 14], ["CK", 2, 3], ["直接FK", 10, 12], ["間接FK", 0, 1], ["オフサイドによる間接FK", 0, 1], ["PK", 0, 0]] as const;
