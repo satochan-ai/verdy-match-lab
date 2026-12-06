@@ -14,9 +14,9 @@ const away = {
   bench: { GK: ["1 太田 岳志"], DF: ["40 石田 侑資", "60 山中 亮輔"], MF: ["7 奥川 雅也", "10 福岡 慎平", "18 松田 天馬", "25 尹 星俊"], FW: ["38 エベルトン マセイオ", "93 長沢 駿"] }, manager: "ランコ ポポヴィッチ",
 };
 const reviews = [
-  { result: "partial", resultComment: "京都は枠内シュート0本、新井は得点に関与しなかった。新井への供給を遮断できたかは未確認。左MFは福田ではなく熊取谷だった。" },
-  { result: "partial", resultComment: "決勝点は左からの溝口のクロスで生まれた。クロスの高さは未確認。こぼれ球奪取は26–38で京都が上回った。" },
-  { result: "partial", resultComment: "交代の先手は61分の京都。東京Vは66分と74分に交代し、先制後のリードを守り切った。" },
+  { result: "partial", resultComment: "京都は枠内シュート0本、新井は得点に関与しなかった。新井への供給を遮断できたかは未確認。左MFは予想の福田ではなく熊取谷で、溝口・平川の担当は想定どおりだった。" },
+  { result: "partial", resultComment: "決勝点は左からの溝口のクロスで生まれた。クロスの高さは未確認。こぼれ球奪取は26–38で京都が上回った。一方、DAZN放送の平均奪取位置は東京V35.9m・京都33.3m、アタッキングサードでの奪取割合は9%・3%だった。" },
+  { result: "partial", resultComment: "先手を取ったのは61分の京都で、東京Vは66分と74分に交代した。一方、先制後のリード維持には成功した。" },
 ] as const;
 export const kyotoResult = {
   id: "sched-kyoto", homeTeam, awayTeam, isVerdyHome: true,

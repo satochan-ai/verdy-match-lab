@@ -1,3 +1,4 @@
+import { KyotoBroadcastData } from "@/components/match/KyotoBroadcastData";
 import Link from "next/link";
 import { FormationPhasePicker } from "@/components/match/FormationPhasePicker";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -29,7 +30,7 @@ export function KyotoResultReview() {
     <p>両チームのxG・被xG、総移動距離、スプリントは確認中。平均や時系列集計には含めず、取得後に決定機と走行データを再評価する。</p>
     <h3 className="font-bold">試合スタッツ補足</h3>
     <p>Jリーグ公式アプリ、東京V–京都：タッチ814–729、パス410–388、スルーパス17–8、クロス14–12、チャンスクリエイト11–6、アタッキングサードプレー249–173、クリア39–22、タックル17–25、ブロック27–17、こぼれ球奪取26–38、ドリブル11–6、1対1勝利19–20。試合記録欄の走行距離・スプリントはJリーグ公式値で、Football LABの系列とは別集計。</p>
-    <p>DAZN放送の参考値：ボール奪取は東京V66回・平均35.9m、京都64回・平均33.3m。過去の自前集計と同じ基準かは未確認。</p>
+    <KyotoBroadcastData />
     <Link href="/matches/sched-kyoto/preview" className="inline-block font-bold text-deep-green underline">試合前プレビュー保存版を見る →</Link>
   </section>;
 }
