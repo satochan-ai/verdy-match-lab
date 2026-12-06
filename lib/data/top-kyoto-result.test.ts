@@ -42,10 +42,11 @@ test("公式登録の人数・得点・警告と観戦配置", () => {
     }
     assert.deepEqual(new Set(phase.lineup.starters.map(p => p.name)), expected);
   }
-  assert.deepEqual(kyotoFormationPhases.away.map(p => p.label), ["開始", "61分", "79分"]);
+  assert.deepEqual(kyotoFormationPhases.away.map(p => p.label), ["開始", "61分", "79分", "88分"]);
   assert.deepEqual(numbers("away", 0, [1, 3, 4, 2, 1]), [[90], [62, 50, 5], [48, 6, 24, 44], [23, 77], [9]]);
   assert.deepEqual(numbers("away", 1, [1, 3, 4, 2, 1]), [[90], [62, 50, 5], [77, 6, 24, 44], [7, 9], [93]]);
   assert.deepEqual(numbers("away", 2, [1, 3, 4, 2, 1]), [[90], [62, 50, 5], [60, 6, 10, 77], [7, 9], [93]]);
+  assert.deepEqual(numbers("away", 3, [1, 3, 4, 2, 1]), [[90], [62, 50, 25], [60, 6, 10, 77], [7, 9], [93]]);
   for (const phase of kyotoFormationPhases.away) {
     assert.equal(phase.lineup.formation, "3-4-2-1");
     assert.equal(phase.lineup.starters.length, 11);

@@ -7,7 +7,7 @@ import { kyotoFormationPhases, kyotoResult } from "@/lib/mock/top-kyoto-result";
 export function KyotoFormationReview() {
   return <section aria-label="京都戦のフォーメーション変化" className="space-y-3">
     <SectionHeader title="フォーメーションの変化" eyebrow="FORMATION" />
-    <p className="text-xs text-text-secondary">配置は本人の観戦記録による分析です。両チームとも攻撃方向を上に、各行はチームから見た左から右に表示。東京Vは試合を通じて4-4-2。京都の88分の交代は79分の図に含めていません。</p>
+    <p className="text-xs text-text-secondary">配置は本人の観戦記録による分析です。両チームとも攻撃方向を上に、各行はチームから見た左から右に表示。東京Vは試合を通じて4-4-2。京都は88分にアピアタウィア久に代わり尹星俊が右CBに入った。79分の図には88分の交代を含めていません。</p>
     <FormationPhasePicker team={kyotoResult.homeTeam} phases={kyotoFormationPhases.home} showPlayerCount />
     <FormationPhasePicker team={kyotoResult.awayTeam} phases={kyotoFormationPhases.away} showPlayerCount />
   </section>;
