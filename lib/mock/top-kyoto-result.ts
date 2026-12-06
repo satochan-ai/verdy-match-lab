@@ -56,10 +56,15 @@ function phases(lineup: ActualLineup, list: { label: string; formation: string; 
 }
 // 観戦記録によるチーム視点の左から右。88分の交代を79分に先取りしない。
 export const kyotoFormationPhases = {
-  home: phases(home, [{ label: "開始", formation: "4-4-2", rows: [[1], [18, 29, 4, 22], [25, 16, 10, 14], [27, 33]] }]),
+  home: phases(home, [
+    { label: "開始", formation: "4-4-2", rows: [[1], [18, 29, 4, 22], [25, 16, 10, 14], [27, 33]] },
+    { label: "66分", formation: "4-4-2", rows: [[1], [18, 29, 4, 22], [25, 16, 10, 14], [27, 9]] },
+    { label: "74分", formation: "4-4-2", rows: [[1], [18, 29, 4, 15], [25, 8, 10, 14], [13, 9]] },
+  ]),
   away: phases(away, [
     { label: "開始", formation: "3-4-2-1", rows: [[90], [62, 50, 5], [48, 6, 24, 44], [23, 77], [9]] },
     { label: "61分", formation: "3-4-2-1", rows: [[90], [62, 50, 5], [77, 6, 24, 44], [7, 9], [93]] },
     { label: "79分", formation: "3-4-2-1", rows: [[90], [62, 50, 5], [60, 6, 10, 77], [7, 9], [93]] },
+    { label: "88分", formation: "3-4-2-1", rows: [[90], [62, 50, 25], [60, 6, 10, 77], [7, 9], [93]] },
   ]),
 };
