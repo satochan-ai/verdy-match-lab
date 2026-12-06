@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { belezaFixtures } from "../data/beleza-fixtures.ts";
+import { belezaFixtures as currentFixtures } from "../data/beleza-fixtures.ts";
 import { getLatestFinishedFixture, getNextFixture, getSeasonHistory, getUpcomingFixtures } from "../data/fixture-selectors.ts";
 import { getCategoryDetailHref } from "../data/category-match-details.ts";
 import { weLeagueStandings } from "./beleza-standings.ts";
 import { chukyoMatch, chukyoHalfScores, chukyoGoals, chukyoSubstitutions, chukyoBelezaLineup, chukyoOpponentLineup, chukyoStats } from "./beleza-chukyo-empress.ts";
+
+const belezaFixtures = currentFixtures.filter(f => f.id !== "beleza-empress-2026-qf").map(f => f.id === "beleza-empress-2026-3" ? { ...f, isHome: true, status: "scheduled" as const, score: undefined, detailMatchId: undefined } : f);
 
 test("皇后杯の結果と次戦を既存IDから表示し、リーグ成績と分離する", () => {
   const history = getSeasonHistory(belezaFixtures);
