@@ -38,6 +38,7 @@ import { ShimizuPredictions } from "@/components/match/ShimizuPredictions";
 import { ShimizuMatchPreview, ShimizuStrategies } from "@/components/match/ShimizuPreContent";
 import { NagoyaPreContent } from "@/components/match/NagoyaPreContent";
 import { shouldShowNagoyaPreview } from "@/lib/match/nagoya-preview";
+import { MachidaEmperorPreview } from "@/components/match/MachidaEmperorPreview";
 import { KyotoPreContent } from "@/components/match/KyotoPreContent";
 import { shouldShowKyotoPreview } from "@/lib/match/kyoto-preview";
 import { MachidaPreContent } from "@/components/match/MachidaPreContent";
@@ -282,6 +283,7 @@ export default async function TopTeamPage() {
           {shouldShowMitoPreview(displayFixture) && <MitoPreContent />}
           {shouldShowMachidaPreview(displayFixture) && <MachidaPreContent />}
           {shouldShowKyotoPreview(displayFixture) && <KyotoPreContent />}
+          {displayFixture?.id === "sched-machida-emperor" && ["scheduled", "live", "half_time"].includes(displayFixture.status) && <MachidaEmperorPreview />}
 
           {shouldShowNagoyaPreview(displayFixture) && <NagoyaPreContent />}
 
