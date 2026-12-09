@@ -1,3 +1,4 @@
+import { machidaEmperorResult } from "@/lib/mock/top-machida-emperor-result";
 import { kyotoResult } from "@/lib/mock/top-kyoto-result";
 import type { Match } from "@/types/domain";
 import type { CommonFixture } from "@/lib/types/fixture";
@@ -113,7 +114,7 @@ function getJstDay(kickoffAt: string) {
   return { start, end: start + dayInMs };
 }
 
-const publishedResults = [kyotoResult, machidaResult, mitoResult, nagoyaResult];
+const publishedResults = [machidaEmperorResult, kyotoResult, machidaResult, mitoResult, nagoyaResult];
 
 function findPublishedResult(row: FlatMatchRow): Match | undefined {
   // JST開催日、ホーム・アウェイ、対戦相手で公式結果とDBの行を照合する。

@@ -1,7 +1,11 @@
 import type { CommonFixture } from "../types/fixture";
 
+export function beforeMachidaEmperorResult(fixtures: readonly CommonFixture[]): CommonFixture[] {
+  return fixtures.map(f => f.id === "sched-machida-emperor" ? { ...f, status: "scheduled", score: undefined, detailMatchId: undefined } : f);
+}
+
 export function beforeKyotoResult(fixtures: readonly CommonFixture[]): CommonFixture[] {
-  return fixtures.map(fixture => fixture.id === "sched-kyoto" ? { ...fixture, kickoffAt: "2026-12-05T14:00:00+09:00", status: "scheduled", score: undefined, detailMatchId: undefined } : fixture);
+  return beforeMachidaEmperorResult(fixtures).map(fixture => fixture.id === "sched-kyoto" ? { ...fixture, kickoffAt: "2026-12-05T14:00:00+09:00", status: "scheduled", score: undefined, detailMatchId: undefined } : fixture);
 }
 
 // 結果反映前の表示を、当時の予定キックオフで再現する。

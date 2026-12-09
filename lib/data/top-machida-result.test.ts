@@ -13,7 +13,7 @@ test("町田戦は既存IDで一度だけ公開し、京都戦からのNEXT 5を
   const id = "sched-machida-j1";
   assert.equal(machidaResult.id, id);
   assert.equal(matches.filter((match) => match.id === id).length, 1);
-  assert.equal(getRecentFinishedMatch().id, "sched-kyoto");
+  assert.equal(getRecentFinishedMatch().id, "sched-machida-emperor");
   assert.equal(getArchiveMatches().filter((match) => match.id === id).length, 1);
   assert.deepEqual([machidaResult.status, machidaResult.homeScore, machidaResult.awayScore, getMatchResult(machidaResult)], ["finished", 4, 1, "loss"]);
   const historicalFixtures = beforeKyotoResult(topFixtures);
