@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { kyotoResult, kyotoFormationPhases } from "../mock/top-kyoto-result.ts";
 import { matches, getArchiveMatches, getRecentFinishedMatch } from "../mock/matches.ts";
+import { beforeMachidaEmperorResult } from "./top-nagoya-test-fixture.ts";
 import { topFixtures } from "./top-fixtures.ts";
 import { getUpcomingFixtures } from "./fixture-selectors.ts";
 import { verdyRunning, kyotoRunning } from "../match/kyoto-running-data.ts";
@@ -11,8 +12,8 @@ test("京都戦は既存IDで一度だけ結果・履歴に入り次戦は天皇
   assert.deepEqual([kyotoResult.homeScore, kyotoResult.awayScore], [1, 0]);
   assert.equal(matches.filter(m => m.id === "sched-kyoto").length, 1);
   assert.equal(getArchiveMatches().filter(m => m.id === "sched-kyoto").length, 1);
-  assert.equal(getRecentFinishedMatch().id, "sched-kyoto");
-  assert.deepEqual(getUpcomingFixtures(topFixtures, new Date("2026-12-06T18:00:00+09:00")).map(f => f.id).slice(0, 3), ["sched-machida-emperor", "sched-gamba-j1", "sched-kashima-away"]);
+  assert.equal(getRecentFinishedMatch().id, "sched-machida-emperor");
+  assert.deepEqual(getUpcomingFixtures(beforeMachidaEmperorResult(topFixtures), new Date("2026-12-06T18:00:00+09:00")).map(f => f.id).slice(0, 3), ["sched-machida-emperor", "sched-gamba-j1", "sched-kashima-away"]);
 });
 test("公式登録の人数・得点・警告と観戦配置", () => {
   for (const team of [kyotoResult.actualLineups.home, kyotoResult.actualLineups.away]) {

@@ -1,3 +1,4 @@
+import { MachidaEmperorFormationReview, MachidaEmperorResultReview } from "@/components/match/MachidaEmperorResultExtras";
 import { KyotoFormationReview, KyotoResultReview } from "@/components/match/KyotoResultExtras";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -47,6 +48,7 @@ export default async function MatchDetailPage({
     notFound();
   }
 
+  const isMachidaEmperor = match.id === "sched-machida-emperor";
   const isKyotoResult = match.id === "sched-kyoto";
   const isMitoResult = match.id === "sched-mito";
   const isMachidaResult = match.id === "sched-machida-j1";
@@ -305,6 +307,7 @@ export default async function MatchDetailPage({
             )}
             <MatchScoreboard match={displayMatch} />
             <PenaltyShootoutDetail match={displayMatch} />
+            {isMachidaEmperor && <p className="mt-2 text-center text-xs tabular-nums text-text-secondary">前半 1–1 ／ 後半 2–1</p>}
             {isKyotoResult && <p className="mt-2 text-center text-xs tabular-nums text-text-secondary">前半 0–0 ／ 後半 1–0</p>}
             {isMitoResult && <p className="mt-2 text-center text-xs tabular-nums text-text-secondary">前半 0–0 ／ 後半 1–0</p>}
             {isMachidaResult && <p className="mt-2 text-center text-xs tabular-nums text-text-secondary">前半 2–0 ／ 後半 2–1</p>}
@@ -316,7 +319,7 @@ export default async function MatchDetailPage({
           </div>
 
           <div className="mt-8 lg:col-start-1 lg:mt-6">
-            {isKyotoResult ? <KyotoFormationReview /> : isMitoResult ? <MitoFormationReview /> : isMachidaResult ? <MachidaFormationReview /> : officialLineupsBlock}
+            {isMachidaEmperor ? <MachidaEmperorFormationReview /> : isKyotoResult ? <KyotoFormationReview /> : isMitoResult ? <MitoFormationReview /> : isMachidaResult ? <MachidaFormationReview /> : officialLineupsBlock}
           </div>
 
           {match.id === "sched-yokohama-fm" && (
@@ -354,7 +357,7 @@ export default async function MatchDetailPage({
           {isMachidaResult && <div className="mt-8 lg:col-start-1 lg:mt-6"><MachidaPredictionCheck /></div>}
 
           <div className="mt-10 lg:col-start-2 lg:mt-0">
-            {isKyotoResult ? <KyotoResultReview /> : isMitoResult ? <MitoResultReview /> : isMachidaResult ? <MachidaResultReview /> : <section className="section-reveal">
+            {isMachidaEmperor ? <MachidaEmperorResultReview /> : isKyotoResult ? <KyotoResultReview /> : isMitoResult ? <MitoResultReview /> : isMachidaResult ? <MachidaResultReview /> : <section className="section-reveal">
               <SectionHeader title="戦術軍師 β 試合総括" eyebrow="MATCH REVIEW" />
               <div className="border-y border-border bg-surface p-4">
                 <AnalysisReportView state="ready" report={getPostMatchAnalysis(match)} />
@@ -371,6 +374,7 @@ export default async function MatchDetailPage({
               substitutions={match.substitutions}
               matchStats={match.matchStats}
               officialRecord={match.officialRecord}
+              officialSourceLabel={isMachidaEmperor ? "JFA Official Match Record" : undefined}
               actualLineups={match.actualLineups}
             />
             {isMitoResult && (
