@@ -374,6 +374,7 @@ export default async function MatchDetailPage({
               substitutions={match.substitutions}
               matchStats={match.matchStats}
               officialRecord={match.officialRecord}
+              officialSourceLabel={isMachidaEmperor ? "JFA Official Match Record" : undefined}
               actualLineups={match.actualLineups}
             />
             {isMitoResult && (
