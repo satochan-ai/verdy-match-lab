@@ -10,7 +10,7 @@ export function MachidaEmperorFormationReview() {
     <FormationPhasePicker team={machidaEmperorResult.awayTeam} phases={machidaEmperorPhases.away} showPlayerCount />
     <p className="text-xs">60分に今井は右MF、69分に中央へ移動。神田は69分にFWから右MFへ、白井がFWへ入った。</p>
     <FormationPhasePicker team={machidaEmperorResult.homeTeam} phases={machidaEmperorPhases.home} showPlayerCount />
-    <p className="text-xs">HTに望月が右ストッパーから右ウイングバック、白崎が中央MF、松尾が右シャドーへ移動。HT直後の図には、その後の交代を先取りしていません。69分イェンギ→デューク、80分仙頭→西村、87分昌子→菊池はいずれも同じ位置での交代です。</p>
+    <p className="text-xs">HTに望月が右ストッパーから右ウイングバック、白崎が中央MF、松尾が右シャドーへ移動。</p>
   </section>;
 }
 export function MachidaEmperorResultReview() {
