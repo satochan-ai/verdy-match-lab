@@ -38,6 +38,7 @@ import { ShimizuPredictions } from "@/components/match/ShimizuPredictions";
 import { ShimizuMatchPreview, ShimizuStrategies } from "@/components/match/ShimizuPreContent";
 import { NagoyaPreContent } from "@/components/match/NagoyaPreContent";
 import { shouldShowNagoyaPreview } from "@/lib/match/nagoya-preview";
+import { GambaPreview } from "@/components/match/GambaPreview";
 import { MachidaEmperorPreview } from "@/components/match/MachidaEmperorPreview";
 import { KyotoPreContent } from "@/components/match/KyotoPreContent";
 import { shouldShowKyotoPreview } from "@/lib/match/kyoto-preview";
@@ -99,7 +100,9 @@ export default async function TopTeamPage() {
     getScheduledMatchForFixture(displayFixture),
     displayFixture?.detailMatchId ? getMatchDetail(displayFixture.detailMatchId) : undefined,
   ]);
-  const detailHref = getTopDetailHref(displayFixture?.detailMatchId, detailMatch);
+  const detailHref = displayFixture?.id === "sched-gamba-j1" && displayFixture.status === "scheduled"
+    ? "/matches/sched-gamba-j1/preview"
+    : getTopDetailHref(displayFixture?.detailMatchId, detailMatch);
   const showHiroshimaPreContent = shouldShowHiroshimaPreContent(displayFixture);
   const showFcTokyoPrediction = shouldShowFcTokyoPrediction(displayFixture);
   const showYokohamaFmContent = shouldShowYokohamaFmContent(displayFixture);
@@ -280,6 +283,7 @@ export default async function TopTeamPage() {
             </div>
           </section>
 
+          {displayFixture?.id === "sched-gamba-j1" && displayFixture.status === "scheduled" && <GambaPreview />}
           {shouldShowMitoPreview(displayFixture) && <MitoPreContent />}
           {shouldShowMachidaPreview(displayFixture) && <MachidaPreContent />}
           {shouldShowKyotoPreview(displayFixture) && <KyotoPreContent />}
