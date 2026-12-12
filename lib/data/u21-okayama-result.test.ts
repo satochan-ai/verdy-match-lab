@@ -23,7 +23,7 @@ test("岡山戦を既存IDで結果と履歴に反映し、時刻未定の浦和
 
 test("観戦情報の3フェーズは11人、左右順、背番号と登録した交代に一致", () => {
   const phases = home.formationPhases!.phases;
-  assert.deepEqual(phases.map(p => [p.label,p.formation]), [["開始","3-4-2-1"],["73分","4-2-3-1"],["82分","4-2-3-1"]]);
+  assert.deepEqual(phases.map(p => [p.label,p.formation]), [["開始","3-4-2-1"],["70分","4-2-3-1"],["82分","4-2-3-1"]]);
   assert.deepEqual(phases.map(p => p.rows), [
     [[41],[86,28,85],[30,90,42,88],[97,87],[51]],
     [[41],[42,28,85,88],[90,87],[30,98,97],[51]],
