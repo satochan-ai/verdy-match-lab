@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { u21IwataMatch as match, u21IwataGoals, u21IwataCards, u21IwataSubstitutions, u21IwataHomeOfficialLineup, u21IwataAwayOfficialLineup, u21IwataOfficialRecord } from "../mock/u21-iwata-result.ts";
-import { toU21SeasonHistoryEntry, u21Fixtures } from "./u21-fixtures.ts";
+import { toU21SeasonHistoryEntry, u21Fixtures as currentU21Fixtures } from "./u21-fixtures.ts";
+import { beforeOkayamaResult } from "./u21-okayama-test-fixture.ts";
+const u21Fixtures = beforeOkayamaResult(currentU21Fixtures);
 import { getLatestFinishedFixture, getNextFixture, getUpcomingFixtures } from "./fixture-selectors.ts";
 import { resolveMatchStatus } from "../match/status.ts";
 

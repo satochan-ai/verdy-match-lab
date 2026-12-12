@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { beforeOkayamaResult } from "./u21-okayama-test-fixture.ts";
 import { getCategoryDetailHref } from "./category-match-details.ts";
 import { getLatestFinishedFixture, getNextFixture, getSeasonHistory, getUpcomingFixtures } from "./fixture-selectors.ts";
 import { toU21SeasonHistoryEntry, u21Fixtures as currentU21Fixtures } from "./u21-fixtures.ts";
@@ -16,7 +17,7 @@ import {
 } from "../mock/u21-gamba-result.ts";
 
 // 神戸戦（u21-next-7）の結果登録前（G大阪戦終了直後）の状態を再現する。
-const u21Fixtures = currentU21Fixtures.map(f => ["u21-next-7", "u21-next-8"].includes(f.id) ? { ...f, status: "scheduled" as const, score: undefined, detailMatchId: undefined } : f);
+const u21Fixtures = beforeOkayamaResult(currentU21Fixtures).map(f => ["u21-next-7", "u21-next-8"].includes(f.id) ? { ...f, status: "scheduled" as const, score: undefined, detailMatchId: undefined } : f);
 
 test("G Osaka reuses its fixture and advances LAST, history, and NEXT to the correct matches", () => {
   const id = "u21-next-6";

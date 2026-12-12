@@ -67,6 +67,7 @@ import {
   u21KobeReport,
 } from "@/lib/mock/u21-kobe-result";
 import { u21NagasakiMatch, u21NagasakiHomeOfficialLineup, u21NagasakiAwayOfficialLineup, u21NagasakiGoals, u21NagasakiCards, u21NagasakiSubstitutions, u21NagasakiOfficialRecord, u21NagasakiReport } from "@/lib/mock/u21-nagasaki-result";
+import { u21OkayamaMatch, u21OkayamaHomeOfficialLineup, u21OkayamaAwayOfficialLineup, u21OkayamaGoals, u21OkayamaCards, u21OkayamaSubstitutions, u21OkayamaOfficialRecord, u21OkayamaReport } from "@/lib/mock/u21-okayama-result";
 import { U21MatchReport } from "@/components/match/U21MatchReport";
 
 /**
@@ -95,6 +96,7 @@ export default async function U21MatchDetailPage({
     notFound();
   }
 
+  const isOkayama = id === u21OkayamaMatch.id;
   const isShimizu = id === u21ShimizuMatch.id;
   const isFctokyo = id === u21Match1.id;
   const isKawasaki = id === u21KawasakiMatch.id;
@@ -103,14 +105,14 @@ export default async function U21MatchDetailPage({
   const isGamba = id === u21GambaMatch.id;
   const isNagasaki = id === u21NagasakiMatch.id;
   const isKobe = id === u21KobeMatch.id;
-  const wrapTeamNames = isNagoya || isGamba || isKobe || isNagasaki;
-  const match = isNagasaki ? u21NagasakiMatch : isKobe ? u21KobeMatch : isGamba ? u21GambaMatch : isNagoya ? u21NagoyaMatch : isIwata ? u21IwataMatch : isKawasaki ? u21KawasakiMatch : isShimizu ? u21ShimizuMatch : isFctokyo ? u21Match1 : u21Match;
-  const homeLineup = isNagasaki ? u21NagasakiHomeOfficialLineup : isKobe ? u21KobeHomeOfficialLineup : isGamba ? u21GambaHomeOfficialLineup : isNagoya ? u21NagoyaHomeOfficialLineup : isIwata ? u21IwataHomeOfficialLineup : isKawasaki ? u21KawasakiHomeOfficialLineup : isShimizu ? u21ShimizuHomeOfficialLineup : isFctokyo ? u21Match1HomeOfficialLineup : u21HomeOfficialLineup;
-  const awayLineup = isNagasaki ? u21NagasakiAwayOfficialLineup : isKobe ? u21KobeAwayOfficialLineup : isGamba ? u21GambaAwayOfficialLineup : isNagoya ? u21NagoyaAwayOfficialLineup : isIwata ? u21IwataAwayOfficialLineup : isKawasaki ? u21KawasakiAwayOfficialLineup : isShimizu ? u21ShimizuAwayOfficialLineup : isFctokyo ? u21Match1AwayOfficialLineup : u21AwayOfficialLineup;
-  const goals = isNagasaki ? u21NagasakiGoals : isKobe ? u21KobeGoals : isGamba ? u21GambaGoals : isNagoya ? u21NagoyaGoals : isIwata ? u21IwataGoals : isKawasaki ? u21KawasakiGoals : isFctokyo ? u21Match1Goals : isShimizu ? u21ShimizuGoals : u21Goals;
-  const cards = isNagasaki ? u21NagasakiCards : isKobe ? u21KobeCards : isGamba ? u21GambaCards : isNagoya ? u21NagoyaCards : isIwata ? u21IwataCards : isKawasaki ? u21KawasakiCards : isFctokyo ? u21Match1Cards : isShimizu ? [] : u21Cards;
-  const substitutions = isNagasaki ? u21NagasakiSubstitutions : isKobe ? u21KobeSubstitutions : isGamba ? u21GambaSubstitutions : isNagoya ? u21NagoyaSubstitutions : isIwata ? u21IwataSubstitutions : isKawasaki ? u21KawasakiSubstitutions : isFctokyo ? u21Match1Substitutions : isShimizu ? u21ShimizuSubstitutions : u21Substitutions;
-  const officialRecord = isNagasaki ? u21NagasakiOfficialRecord : isKobe ? u21KobeOfficialRecord : isGamba ? u21GambaOfficialRecord : isNagoya ? u21NagoyaOfficialRecord : isIwata ? u21IwataOfficialRecord : isKawasaki ? u21KawasakiOfficialRecord : isFctokyo ? u21Match1OfficialRecord : isShimizu ? u21ShimizuOfficialRecord : u21OfficialRecord;
+  const wrapTeamNames = isOkayama || isNagoya || isGamba || isKobe || isNagasaki;
+  const match = isOkayama ? u21OkayamaMatch : isNagasaki ? u21NagasakiMatch : isKobe ? u21KobeMatch : isGamba ? u21GambaMatch : isNagoya ? u21NagoyaMatch : isIwata ? u21IwataMatch : isKawasaki ? u21KawasakiMatch : isShimizu ? u21ShimizuMatch : isFctokyo ? u21Match1 : u21Match;
+  const homeLineup = isOkayama ? u21OkayamaHomeOfficialLineup : isNagasaki ? u21NagasakiHomeOfficialLineup : isKobe ? u21KobeHomeOfficialLineup : isGamba ? u21GambaHomeOfficialLineup : isNagoya ? u21NagoyaHomeOfficialLineup : isIwata ? u21IwataHomeOfficialLineup : isKawasaki ? u21KawasakiHomeOfficialLineup : isShimizu ? u21ShimizuHomeOfficialLineup : isFctokyo ? u21Match1HomeOfficialLineup : u21HomeOfficialLineup;
+  const awayLineup = isOkayama ? u21OkayamaAwayOfficialLineup : isNagasaki ? u21NagasakiAwayOfficialLineup : isKobe ? u21KobeAwayOfficialLineup : isGamba ? u21GambaAwayOfficialLineup : isNagoya ? u21NagoyaAwayOfficialLineup : isIwata ? u21IwataAwayOfficialLineup : isKawasaki ? u21KawasakiAwayOfficialLineup : isShimizu ? u21ShimizuAwayOfficialLineup : isFctokyo ? u21Match1AwayOfficialLineup : u21AwayOfficialLineup;
+  const goals = isOkayama ? u21OkayamaGoals : isNagasaki ? u21NagasakiGoals : isKobe ? u21KobeGoals : isGamba ? u21GambaGoals : isNagoya ? u21NagoyaGoals : isIwata ? u21IwataGoals : isKawasaki ? u21KawasakiGoals : isFctokyo ? u21Match1Goals : isShimizu ? u21ShimizuGoals : u21Goals;
+  const cards = isOkayama ? u21OkayamaCards : isNagasaki ? u21NagasakiCards : isKobe ? u21KobeCards : isGamba ? u21GambaCards : isNagoya ? u21NagoyaCards : isIwata ? u21IwataCards : isKawasaki ? u21KawasakiCards : isFctokyo ? u21Match1Cards : isShimizu ? [] : u21Cards;
+  const substitutions = isOkayama ? u21OkayamaSubstitutions : isNagasaki ? u21NagasakiSubstitutions : isKobe ? u21KobeSubstitutions : isGamba ? u21GambaSubstitutions : isNagoya ? u21NagoyaSubstitutions : isIwata ? u21IwataSubstitutions : isKawasaki ? u21KawasakiSubstitutions : isFctokyo ? u21Match1Substitutions : isShimizu ? u21ShimizuSubstitutions : u21Substitutions;
+  const officialRecord = isOkayama ? u21OkayamaOfficialRecord : isNagasaki ? u21NagasakiOfficialRecord : isKobe ? u21KobeOfficialRecord : isGamba ? u21GambaOfficialRecord : isNagoya ? u21NagoyaOfficialRecord : isIwata ? u21IwataOfficialRecord : isKawasaki ? u21KawasakiOfficialRecord : isFctokyo ? u21Match1OfficialRecord : isShimizu ? u21ShimizuOfficialRecord : u21OfficialRecord;
 
   const displayStatus = resolveMatchStatus(match, new Date());
   const statusLabel = {
@@ -258,6 +260,7 @@ export default async function U21MatchDetailPage({
         </section>
       )}
 
+      {isOkayama && <U21MatchReport report={u21OkayamaReport} />}
       {isNagoya && <U21NagoyaReport />}
       {isGamba && <U21MatchReport report={u21GambaReport} />}
       {isNagasaki && <U21MatchReport report={u21NagasakiReport} />}

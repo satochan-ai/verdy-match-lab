@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { beforeOkayamaResult } from "./u21-okayama-test-fixture.ts";
 import { getCategoryDetailHref } from "./category-match-details.ts";
 import { getLatestFinishedFixture, getNextFixture, getSeasonHistory, getUpcomingFixtures } from "./fixture-selectors.ts";
 import { toU21SeasonHistoryEntry, u21Fixtures as currentU21Fixtures } from "./u21-fixtures.ts";
@@ -16,7 +17,7 @@ import {
   u21KobeSubstitutions as substitutions,
 } from "../mock/u21-kobe-result.ts";
 
-const u21Fixtures = currentU21Fixtures.map(f => f.id === "u21-next-8" ? { ...f, status: "scheduled" as const, score: undefined, detailMatchId: undefined } : f);
+const u21Fixtures = beforeOkayamaResult(currentU21Fixtures).map(f => f.id === "u21-next-8" ? { ...f, status: "scheduled" as const, score: undefined, detailMatchId: undefined } : f);
 
 test("Kobe reuses its fixture ID, shows LAST/history as a loss, removes LIVE and moves NEXT to Nagasaki", () => {
   const id = "u21-next-7";

@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { getCategoryDetailHref } from "./category-match-details.ts";
 import { getLatestFinishedFixture, getNextFixture } from "./fixture-selectors.ts";
-import { toU21SeasonHistoryEntry, u21Fixtures } from "./u21-fixtures.ts";
+import { toU21SeasonHistoryEntry, u21Fixtures as currentU21Fixtures } from "./u21-fixtures.ts";
+import { beforeOkayamaResult } from "./u21-okayama-test-fixture.ts";
+const u21Fixtures = beforeOkayamaResult(currentU21Fixtures);
 import { u21NagasakiMatch as match, u21NagasakiHomeOfficialLineup as home, u21NagasakiAwayOfficialLineup as away, u21NagasakiGoals as goals, u21NagasakiSubstitutions as subs, u21NagasakiCards as cards, u21NagasakiOfficialRecord as record, u21NagasakiReport as report } from "../mock/u21-nagasaki-result.ts";
 
 test("長崎戦を結果と履歴に反映し、次戦を岡山にする", () => {
