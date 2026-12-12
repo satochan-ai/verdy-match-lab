@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { u21NagoyaMatch as match, u21NagoyaGoals as goals, u21NagoyaCards as cards, u21NagoyaSubstitutions as substitutions, u21NagoyaHomeOfficialLineup as home, u21NagoyaAwayOfficialLineup as away, u21NagoyaStats as stats } from "../mock/u21-nagoya-result.ts";
-import { u21Fixtures } from "./u21-fixtures.ts";
+import { u21Fixtures as currentU21Fixtures } from "./u21-fixtures.ts";
+import { beforeOkayamaResult } from "./u21-okayama-test-fixture.ts";
+const u21Fixtures = beforeOkayamaResult(currentU21Fixtures);
 import { getLatestFinishedFixture, getNextFixture, getSeasonHistory, getUpcomingFixtures } from "./fixture-selectors.ts";
 
 test("Nagoya goals preserve chronological scores and Kawamura brace", () => {

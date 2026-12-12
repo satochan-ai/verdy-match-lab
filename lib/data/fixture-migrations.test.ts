@@ -3,7 +3,9 @@ import test from "node:test";
 import { getLatestFinishedFixture, getNextFixture, getSeasonHistory, getUpcomingFixtures } from "./fixture-selectors.ts";
 import { belezaFixtures, toBelezaSeasonHistoryEntry } from "./beleza-fixtures.ts";
 import { beforeBelezaInacResult } from "./beleza-inac-test-fixture.ts";
-import { u21Fixtures } from "./u21-fixtures.ts";
+import { u21Fixtures as currentU21Fixtures } from "./u21-fixtures.ts";
+import { beforeOkayamaResult } from "./u21-okayama-test-fixture.ts";
+const u21Fixtures = beforeOkayamaResult(currentU21Fixtures);
 import type { CommonFixture } from "../types/fixture.ts";
 
 const now = new Date("2026-08-30T00:00:00+09:00");

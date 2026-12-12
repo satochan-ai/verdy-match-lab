@@ -18,10 +18,12 @@ import { u21KobeMatch } from "../mock/u21-kobe-result.ts";
 
 import { u21NagasakiMatch } from "../mock/u21-nagasaki-result.ts";
 
+import { u21OkayamaMatch } from "../mock/u21-okayama-result.ts";
+
 // 詳細ルートが描画できる登録データを正本とし、一覧の任意IDは受け付けない。
 const details = {
   beleza: [empressCerezoMatch, chukyoMatch, belezaMatch, belezaMatch1, belezaMatch2, belezaMatch3, belezaMatch4, belezaMatch5, belezaElfenMatch, belezaUrawaCupMatch, belezaReginaMatch, belezaReginaLeagueMatch, belezaElfenLeagueMatch, belezaCerezoLeagueMatch, belezaOmiyaLeagueMatch, belezaStellaLeagueMatch, belezaNiigataLeagueMatch, belezaSendaiLeagueMatch, belezaInacLeagueMatch],
-  u21: [u21Match, u21Match1, u21ShimizuMatch, u21KawasakiMatch, u21IwataMatch, u21NagoyaMatch, u21GambaMatch, u21KobeMatch, u21NagasakiMatch],
+  u21: [u21Match, u21Match1, u21ShimizuMatch, u21KawasakiMatch, u21IwataMatch, u21NagoyaMatch, u21GambaMatch, u21KobeMatch, u21NagasakiMatch, u21OkayamaMatch],
 };
 
 export function getCategoryDetailHref(category: keyof typeof details, id: string | undefined): string | undefined {

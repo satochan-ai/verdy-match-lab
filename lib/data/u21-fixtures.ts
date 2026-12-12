@@ -9,6 +9,8 @@ import { u21KobeMatch, u21KobeOfficialRecord } from "../mock/u21-kobe-result.ts"
 
 import { u21NagasakiMatch, u21NagasakiOfficialRecord } from "../mock/u21-nagasaki-result.ts";
 
+import { u21OkayamaMatch, u21OkayamaOfficialRecord } from "../mock/u21-okayama-result.ts";
+
 const TEAM_NAME = "東京ヴェルディU-21";
 const competition = "2026/27 U-21 Jリーグ";
 
@@ -86,6 +88,7 @@ export const u21Fixtures: CommonFixture[] = [
       score: { home: u21GambaMatch.homeScore, away: u21GambaMatch.awayScore },
       sourceUrl: u21GambaOfficialRecord.sourceUrl,
     } : {}),
+    ...(fixture.id === u21OkayamaMatch.id ? { detailMatchId: u21OkayamaMatch.id, status: u21OkayamaMatch.status, score: { home: u21OkayamaMatch.homeScore, away: u21OkayamaMatch.awayScore }, sourceUrl: u21OkayamaOfficialRecord.sourceUrl } : {}),
     ...(fixture.id === u21NagasakiMatch.id ? { detailMatchId: u21NagasakiMatch.id, status: u21NagasakiMatch.status, score: { home: u21NagasakiMatch.homeScore, away: u21NagasakiMatch.awayScore }, sourceUrl: u21NagasakiOfficialRecord.sourceUrl } : {}),
     ...(fixture.id === u21KobeMatch.id ? {
       detailMatchId: u21KobeMatch.id,
@@ -100,6 +103,7 @@ export const u21Fixtures: CommonFixture[] = [
       sourceUrl: u21NagoyaOfficialRecord.sourceUrl,
     } : {}),
   })),
+  { id: "u21-east-6-urawa", category: "u21", teamName: TEAM_NAME, opponentName: "U-21浦和レッズ", competition: { name: competition, round: "EAST 第6節" }, kickoffDate: "2027-02-13", kickoffStatus: "tbd", dateLabel: "02.13 SAT", isHome: true, status: "scheduled", sourceUrl: "https://www.jleague.jp/u-21/" },
 ];
 
 const toMeta = (fixture: CommonFixture) => ({
