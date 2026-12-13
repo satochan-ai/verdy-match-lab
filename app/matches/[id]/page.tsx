@@ -1,4 +1,4 @@
-import { GambaFormationReview, GambaResultReview } from "@/components/match/GambaResultExtras";
+import { GambaFormationReview, GambaResultReview, GambaResultPage } from "@/components/match/GambaResultExtras";
 import { MachidaEmperorFormationReview, MachidaEmperorResultReview } from "@/components/match/MachidaEmperorResultExtras";
 import { KyotoFormationReview, KyotoResultReview } from "@/components/match/KyotoResultExtras";
 import Link from "next/link";
@@ -106,6 +106,8 @@ export default async function MatchDetailPage({
       options={match.verdyLineupOptions}
     />
   );
+
+  if (isGambaResult && displayStatus === "finished") return <GambaResultPage match={displayMatch} />;
 
   return (
     <div className="space-y-6 pb-4">
