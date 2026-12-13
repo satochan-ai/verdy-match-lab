@@ -1,3 +1,4 @@
+import { gambaResult } from "./top-gamba-result.ts";
 import { machidaEmperorResult } from "./top-machida-emperor-result.ts";
 import { kyotoResult } from "./top-kyoto-result.ts";
 import type { Match } from "@/types/domain";
@@ -18,6 +19,7 @@ function opponent(id: string, name: string) {
 }
 
 export const matches: Match[] = [
+  gambaResult,
   machidaEmperorResult,
   kyotoResult,
   machidaResult,

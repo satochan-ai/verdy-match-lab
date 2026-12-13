@@ -1,3 +1,4 @@
+import { gambaResult } from "@/lib/mock/top-gamba-result";
 import { machidaEmperorResult } from "@/lib/mock/top-machida-emperor-result";
 import { kyotoResult } from "@/lib/mock/top-kyoto-result";
 import type { Match } from "@/types/domain";
@@ -92,6 +93,8 @@ const uuidPattern = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 // teams.id / matches.id はDBで生成するUUID。公式クラブIDや日程の文字列IDとの対応表はない。
 // 名前の照合には確認済みの別名だけを使う。名古屋の正式名称は https://nagoya-grampus.jp/club/overview/ を参照。
 const clubAliases: ReadonlyMap<string, string> = new Map([
+  ["G大阪", "ガンバ大阪"],
+  ["Ｇ大阪", "ガンバ大阪"],
   ["名古屋", "名古屋グランパス"],
   ["名古屋グランパスエイト", "名古屋グランパス"],
   ["水戸", "水戸ホーリーホック"],
@@ -114,7 +117,7 @@ function getJstDay(kickoffAt: string) {
   return { start, end: start + dayInMs };
 }
 
-const publishedResults = [machidaEmperorResult, kyotoResult, machidaResult, mitoResult, nagoyaResult];
+const publishedResults = [gambaResult, machidaEmperorResult, kyotoResult, machidaResult, mitoResult, nagoyaResult];
 
 function findPublishedResult(row: FlatMatchRow): Match | undefined {
   // JST開催日、ホーム・アウェイ、対戦相手で公式結果とDBの行を照合する。
