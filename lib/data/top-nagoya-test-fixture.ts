@@ -1,6 +1,11 @@
 import type { CommonFixture } from "../types/fixture";
 
+export function beforeGambaResult(fixtures: readonly CommonFixture[]): CommonFixture[] {
+  return fixtures.map(f => f.id === "sched-gamba-j1" ? { ...f, kickoffAt: "2026-12-12T16:00:00+09:00", status: "scheduled", score: undefined, detailMatchId: undefined } : f);
+}
+
 export function beforeMachidaEmperorResult(fixtures: readonly CommonFixture[]): CommonFixture[] {
+  fixtures = beforeGambaResult(fixtures);
   return fixtures.map(f => f.id === "sched-machida-emperor" ? { ...f, status: "scheduled", score: undefined, detailMatchId: undefined } : f);
 }
 

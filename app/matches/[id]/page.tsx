@@ -1,3 +1,4 @@
+import { GambaFormationReview, GambaResultReview } from "@/components/match/GambaResultExtras";
 import { MachidaEmperorFormationReview, MachidaEmperorResultReview } from "@/components/match/MachidaEmperorResultExtras";
 import { KyotoFormationReview, KyotoResultReview } from "@/components/match/KyotoResultExtras";
 import Link from "next/link";
@@ -48,6 +49,7 @@ export default async function MatchDetailPage({
     notFound();
   }
 
+  const isGambaResult = match.id === "sched-gamba-j1";
   const isMachidaEmperor = match.id === "sched-machida-emperor";
   const isKyotoResult = match.id === "sched-kyoto";
   const isMitoResult = match.id === "sched-mito";
@@ -307,6 +309,7 @@ export default async function MatchDetailPage({
             )}
             <MatchScoreboard match={displayMatch} />
             <PenaltyShootoutDetail match={displayMatch} />
+            {isGambaResult && <p className="mt-2 text-center text-xs tabular-nums text-text-secondary">前半 1–0 ／ 後半 0–0</p>}
             {isMachidaEmperor && <p className="mt-2 text-center text-xs tabular-nums text-text-secondary">前半 1–1 ／ 後半 2–1</p>}
             {isKyotoResult && <p className="mt-2 text-center text-xs tabular-nums text-text-secondary">前半 0–0 ／ 後半 1–0</p>}
             {isMitoResult && <p className="mt-2 text-center text-xs tabular-nums text-text-secondary">前半 0–0 ／ 後半 1–0</p>}
@@ -319,7 +322,7 @@ export default async function MatchDetailPage({
           </div>
 
           <div className="mt-8 lg:col-start-1 lg:mt-6">
-            {isMachidaEmperor ? <MachidaEmperorFormationReview /> : isKyotoResult ? <KyotoFormationReview /> : isMitoResult ? <MitoFormationReview /> : isMachidaResult ? <MachidaFormationReview /> : officialLineupsBlock}
+            {isGambaResult ? <GambaFormationReview /> : isMachidaEmperor ? <MachidaEmperorFormationReview /> : isKyotoResult ? <KyotoFormationReview /> : isMitoResult ? <MitoFormationReview /> : isMachidaResult ? <MachidaFormationReview /> : officialLineupsBlock}
           </div>
 
           {match.id === "sched-yokohama-fm" && (
@@ -357,7 +360,7 @@ export default async function MatchDetailPage({
           {isMachidaResult && <div className="mt-8 lg:col-start-1 lg:mt-6"><MachidaPredictionCheck /></div>}
 
           <div className="mt-10 lg:col-start-2 lg:mt-0">
-            {isMachidaEmperor ? <MachidaEmperorResultReview /> : isKyotoResult ? <KyotoResultReview /> : isMitoResult ? <MitoResultReview /> : isMachidaResult ? <MachidaResultReview /> : <section className="section-reveal">
+            {isGambaResult ? <GambaResultReview /> : isMachidaEmperor ? <MachidaEmperorResultReview /> : isKyotoResult ? <KyotoResultReview /> : isMitoResult ? <MitoResultReview /> : isMachidaResult ? <MachidaResultReview /> : <section className="section-reveal">
               <SectionHeader title="戦術軍師 β 試合総括" eyebrow="MATCH REVIEW" />
               <div className="border-y border-border bg-surface p-4">
                 <AnalysisReportView state="ready" report={getPostMatchAnalysis(match)} />

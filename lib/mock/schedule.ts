@@ -267,7 +267,7 @@ export const scheduleMatches: ScheduleMatch[] = [
   // JFA公式（2026-11-11確認）: https://www.jfa.jp/match/emperorscup_2026/match_page/m77.html
   { id: "sched-machida-emperor", competition: "emperor_cup", round: "ラウンド16", kickoffAt: "2026-12-09T18:30:00+09:00", venue: "町田GIONスタジアム", isVerdyHome: false, opponentName: "FC町田ゼルビア", status: "finished", homeScore: 3, awayScore: 2, detailMatchId: "sched-machida-emperor" },
   // 東京V公式の2026/27シーズン日程 https://www.verdy.co.jp/match/schedule/2026
-  { id: "sched-gamba-j1", competition: "j1", round: "第19節", kickoffAt: "2026-12-12T16:00:00+09:00", venue: "パナソニック スタジアム 吹田", isVerdyHome: false, opponentName: "ガンバ大阪", status: "scheduled" },
+  { id: "sched-gamba-j1", competition: "j1", round: "第19節", kickoffAt: "2026-12-12T16:03:00+09:00", venue: "パナソニック スタジアム 吹田", isVerdyHome: false, opponentName: "ガンバ大阪", status: "finished", homeScore: 1, awayScore: 0, detailMatchId: "sched-gamba-j1" },
   // Jリーグ公式 https://www.jleague.jp/match/j1/2026/121901/
   { id: "sched-kashima-away", competition: "j1", round: "第20節", kickoffAt: "2026-12-19T15:00:00+09:00", venue: "ＭＵＦＧスタジアム", isVerdyHome: false, opponentName: "鹿島アントラーズ", status: "scheduled" },
 ];
