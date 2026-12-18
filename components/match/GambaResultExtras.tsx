@@ -47,13 +47,13 @@ export function GambaResultReview() {
   return <section id="gamba-review" aria-label="G大阪戦レビュー" className="space-y-4 text-sm leading-relaxed scroll-mt-4">
     <SectionHeader title="後半シュート7対0、それでも届かなかった1点。東京Vの攻撃の質と守備への切り替えを考える" eyebrow="MATCH REVIEW" />
     <p>23分の失点を返せず0–1。東京VはJリーグ公式でシュート13本、枠内7本を記録した。機会を作れなかった試合ではなく、作った機会を得点に結びつけられなかった試合だった。</p>
-    <h3 className="font-bold">KEYS TO VICTORY：4達成・1未達・1確認中</h3>
+    <h3 className="font-bold">KEYS TO VICTORY：5達成・1未達</h3>
     <ol className="list-decimal space-y-1 pl-5">
       <li>最初の15分を無失点：達成。失点は23分。</li><li>先制点：未達。</li>
-      <li>Football LABのxGが直近5試合平均0.5332を上回る：確認中。同社の試合データは未掲載。DAZN基準の1.27は別集計の参考値であり判定には使わない。</li>
+      <li>Football LABのxGが直近5試合平均0.5332を上回る：達成。東京VのxG 1.25が基準を上回った。DAZN基準の1.27は別集計であり判定には使わない。</li>
       <li>失点1以下：達成。</li><li>セットプレー無失点：達成。</li><li>75分以降の無失点：達成。</li>
     </ol>
-    <p className="text-xs">Football LABの<a className="underline" href="https://www.football-lab.jp/g-os/report">試合レポート</a>は詳細データを後日更新予定。</p>
+    <p className="text-xs">Football LABの<a className="underline" href="https://www.football-lab.jp/tk-v/report?year=2026&amp;month=12&amp;date=12">試合レポート</a>：xGは東京V 1.25／G大阪 0.666、チャンス構築率は10.2%／3.8%、総移動距離は122,199m／119,505m、スプリントは118回／122回。DAZNのxG 1.27とは別集計。</p>
     <details id="gamba-analysis" className="scroll-mt-4 border border-border bg-surface p-3">
       <summary className="cursor-pointer font-bold text-deep-green">レビュー詳細（攻撃・守備・交代・予想スタメン）</summary>
       <div className="mt-4 space-y-4">    <h3 className="font-bold">後半の攻撃とクロス</h3>

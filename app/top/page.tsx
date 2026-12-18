@@ -1,3 +1,4 @@
+import { KashimaPreview } from "@/components/match/KashimaPreview";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -100,7 +101,9 @@ export default async function TopTeamPage() {
     getScheduledMatchForFixture(displayFixture),
     displayFixture?.detailMatchId ? getMatchDetail(displayFixture.detailMatchId) : undefined,
   ]);
-  const detailHref = displayFixture?.id === "sched-gamba-j1" && displayFixture.status === "scheduled"
+  const detailHref = displayFixture?.id === "sched-kashima-away" && displayFixture.status === "scheduled"
+    ? "/matches/sched-kashima-away/preview"
+    : displayFixture?.id === "sched-gamba-j1" && displayFixture.status === "scheduled"
     ? "/matches/sched-gamba-j1/preview"
     : getTopDetailHref(displayFixture?.detailMatchId, detailMatch);
   const showHiroshimaPreContent = shouldShowHiroshimaPreContent(displayFixture);
@@ -283,6 +286,7 @@ export default async function TopTeamPage() {
             </div>
           </section>
 
+          {displayFixture?.id === "sched-kashima-away" && displayFixture.status === "scheduled" && <KashimaPreview />}
           {displayFixture?.id === "sched-gamba-j1" && displayFixture.status === "scheduled" && <GambaPreview />}
           {shouldShowMitoPreview(displayFixture) && <MitoPreContent />}
           {shouldShowMachidaPreview(displayFixture) && <MachidaPreContent />}
