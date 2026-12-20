@@ -1,20 +1,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { belezaFixtures, toBelezaSeasonHistoryEntry } from "../data/beleza-fixtures.ts";
-import { getLatestFinishedFixture, getNextFixture, getSeasonHistory } from "../data/fixture-selectors.ts";
+import { getNextFixture, getSeasonHistory } from "../data/fixture-selectors.ts";
 import { getCategoryDetailHref } from "../data/category-match-details.ts";
 import { empressCerezoMatch as match, empressCerezoHalfScores as halves, empressCerezoGoals as goals, empressCerezoCards as cards, empressCerezoSubstitutions as subs, empressCerezoBelezaLineup as beleza, empressCerezoOpponentLineup as opponent, empressCerezoOfficialRecord as record, empressCerezoStats as stats } from "./beleza-cerezo-empress.ts";
 
 test("皇后杯3回戦の結果と準々決勝が正しい順序で表示される", () => {
-  const fixture = getLatestFinishedFixture(belezaFixtures)!;
+  const fixture = getSeasonHistory(belezaFixtures).find(f => f.id === match.id)!;
   assert.equal(fixture.id, match.id);
   assert.deepEqual(fixture.score, { home: 1, away: 2 });
   assert.equal(toBelezaSeasonHistoryEntry(fixture).result, "win");
   assert.equal(toBelezaSeasonHistoryEntry(fixture).round, "皇后杯 3回戦");
   assert.equal(getSeasonHistory(belezaFixtures).filter(f => f.id === match.id).length, 1);
   assert.equal(getCategoryDetailHref("beleza", fixture.detailMatchId), "/beleza/matches/beleza-empress-2026-3");
-  const next = getNextFixture(belezaFixtures, new Date("2026-12-07T12:00:00+09:00"))!;
-  assert.deepEqual([next.id, next.opponentName, next.kickoffAt, next.venue], ["beleza-empress-2026-qf", "RB大宮アルディージャWOMEN", "2026-12-13T14:30:00+09:00", "三木総合防災公園陸上競技場"]);
+  const next = getNextFixture(belezaFixtures, new Date("2026-12-20T12:00:00+09:00"))!;
+  assert.deepEqual([next.id, next.opponentName, next.kickoffAt, next.venue], ["beleza-league-2026-12", "ジェフ千葉レディース", "2027-02-06T14:00:00+09:00", "フクダ電子アリーナ"]);
 });
 test("公式記録の選手・交代・得点・警告・観衆を保持し配置を推測しない", () => {
   assert.deepEqual(halves, { firstHalf: "1-0", secondHalf: "0-1" });

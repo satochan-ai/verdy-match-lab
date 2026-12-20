@@ -59,7 +59,7 @@ export default function BelezaPage() {
   const lastOpponentName = lastFixture?.opponentName ?? "";
   const belezaScore = lastFixture?.isHome ? lastFixture.score?.home ?? 0 : lastFixture?.score?.away ?? 0;
   const opponentScore = lastFixture?.isHome ? lastFixture.score?.away ?? 0 : lastFixture?.score?.home ?? 0;
-  const lastResult =
+  const lastResult = lastFixture ? toBelezaSeasonHistoryEntry(lastFixture).result :
     belezaScore === opponentScore ? "draw" : belezaScore > opponentScore ? "win" : "loss";
 
   return (
@@ -227,7 +227,7 @@ function LastMatchRow({
         </span>
         <span className="ml-2 flex shrink-0 items-center gap-2">
           <span className="tabular-nums font-bold text-text-primary">
-            {lastFixture?.score?.home}-{lastFixture?.score?.away}
+            {lastFixture?.score?.home}-{lastFixture?.score?.away}{lastFixture?.id === "beleza-empress-2026-qf" && "（PK 3-2）"}
           </span>
           <StatusBadge variant={lastResult} label={lastResult.toUpperCase()} />
         </span>

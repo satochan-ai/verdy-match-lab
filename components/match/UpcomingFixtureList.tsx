@@ -35,6 +35,7 @@ function FixtureRow({ fixture, emphasize }: { fixture: UpcomingFixture; emphasiz
       <p className="mt-1 text-[11px] text-text-secondary">
         {fixture.kickoffLabel === "TBD" ? "KICK OFF TBD" : `${fixture.kickoffLabel} KICK OFF`}
         {fixture.venue && ` ／ ${fixture.venue}`}
+        {fixture.broadcast && ` ／ ${fixture.broadcast}`}
       </p>
     </li>
   );

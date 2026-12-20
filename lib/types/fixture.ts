@@ -23,5 +23,6 @@ export type CommonFixture = {
   score?: FixtureScore;
   detailMatchId?: string;
   sourceUrl?: string;
+  broadcast?: string;
   opponentRecentMatches?: OpponentRecentMatch[];
 };

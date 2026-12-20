@@ -319,6 +319,7 @@ export interface FixtureMeta {
  * （dateLabelに範囲表記、kickoffLabelに"TBD"を許容し、venueは未確認ならundefinedのまま）。
  */
 export interface UpcomingFixture {
+  broadcast?: string;
   id: string;
   /** 表示用日付ラベル。例："08.29 SAT"。日程未確定の場合は "10.31 - 11.02" のような範囲表記も許容する。 */
   dateLabel: string;

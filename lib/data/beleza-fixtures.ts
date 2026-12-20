@@ -99,39 +99,21 @@ export const belezaFixtures: CommonFixture[] = [
     venue: "テクノポート福井スタジアム", isHome: false, hideHomeAwayLabel: true, status: "finished", score: { home: 1, away: 2 }, detailMatchId: empressCerezoMatch.id,
     sourceUrl: empressCerezoMatch.sourceUrl,
   },
-  {
-    // JFA組合せ表 [42] と [35] の公式結果を照合。
-    id: "beleza-empress-2026-qf", category: "beleza", teamName: belezaTeam.name,
-    opponentName: "RB大宮アルディージャWOMEN", competition: { name: "皇后杯 JFA 第48回全日本女子サッカー選手権大会", round: "準々決勝" },
-    kickoffAt: "2026-12-13T14:30:00+09:00", kickoffStatus: "confirmed", dateLabel: "12.13 SUN",
-    venue: "三木総合防災公園陸上競技場", isHome: false, hideHomeAwayLabel: true, status: "scheduled",
-    sourceUrl: "https://www.jfa.jp/match/empressscup_2026/schedule_result/pdf/Tournament.pdf",
-  },
-  {
-    // 公式日程は日付を掲載。開始時刻・会場は未発表。
-    id: "beleza-league-2026-12", category: "beleza", teamName: belezaTeam.name,
-    opponentName: "ジェフユナイテッド市原・千葉レディース", competition: { name: "2026/27 WEリーグ", round: "第12節" },
-    kickoffStatus: "date_range", kickoffDate: "2027-02-06", dateLabel: "2027.02.06（開始時刻未定）",
-    isHome: false, status: "scheduled", sourceUrl: "https://www.verdy.co.jp/beleza/match/schedule/2026",
-  },
-  {
-    id: "beleza-league-2026-13", category: "beleza", teamName: belezaTeam.name,
-    opponentName: "AC長野パルセイロ・レディース", competition: { name: "2026/27 WEリーグ", round: "第13節" },
-    kickoffStatus: "date_range", kickoffDate: "2027-02-13", dateLabel: "2027.02.13（開始時刻未定）", isHome: true, status: "scheduled",
-    sourceUrl: "https://www.verdy.co.jp/beleza/match/schedule/2026",
-  },
-  {
-    id: "beleza-league-2026-14", category: "beleza", teamName: belezaTeam.name,
-    opponentName: "ちふれASエルフェン埼玉", competition: { name: "2026/27 WEリーグ", round: "第14節" },
-    kickoffStatus: "date_range", kickoffDate: "2027-02-20", dateLabel: "2027.02.20（開始時刻未定）", isHome: false, status: "scheduled",
-    sourceUrl: "https://www.verdy.co.jp/beleza/match/schedule/2026",
-  },
-  {
-    id: "beleza-kracie-2026-7", category: "beleza", teamName: belezaTeam.name,
-    opponentName: "ノジマステラ神奈川相模原", competition: { name: "2026/27 WEリーグ クラシエカップ", round: "第7節" },
-    kickoffStatus: "date_range", kickoffDate: "2027-02-27", dateLabel: "2027.02.27（開始時刻未定）", isHome: false, status: "scheduled",
-    sourceUrl: "https://www.verdy.co.jp/beleza/match/schedule/2026",
-  },
+  { id: "beleza-empress-2026-qf", category: "beleza", teamName: belezaTeam.name, opponentName: "RB大宮アルディージャWOMEN", competition: { name: "皇后杯 JFA 第48回全日本女子サッカー選手権大会", round: "準々決勝" }, kickoffAt: "2026-12-13T15:05:00+09:00", kickoffStatus: "confirmed", dateLabel: "12.13 SUN", venue: "兵庫県立三木総合防災公園陸上競技場", isHome: false, hideHomeAwayLabel: true, status: "finished", score: { home: 1, away: 1 }, detailMatchId: "beleza-empress-2026-qf", sourceUrl: "https://www.jfa.jp/match/empressscup_2026/match_page/m42.html" },
+  // 2027年開催分：クラブ公式の確定日程。
+  { id: "beleza-league-2026-12", category: "beleza", teamName: belezaTeam.name, opponentName: "ジェフ千葉レディース", competition: { name: "2026/27 WEリーグ", round: "第12節" }, kickoffAt: "2027-02-06T14:00:00+09:00", kickoffStatus: "confirmed", dateLabel: "02.06 SAT", venue: "フクダ電子アリーナ", isHome: false, status: "scheduled", broadcast: "DAZN", sourceUrl: "https://www.verdy.co.jp/beleza/news/15422" },
+  { id: "beleza-league-2026-13", category: "beleza", teamName: belezaTeam.name, opponentName: "AC長野パルセイロ・レディース", competition: { name: "2026/27 WEリーグ", round: "第13節" }, kickoffAt: "2027-02-13T15:00:00+09:00", kickoffStatus: "confirmed", dateLabel: "02.13 SAT", venue: "味の素フィールド西が丘", isHome: true, status: "scheduled", broadcast: "DAZN", sourceUrl: "https://www.verdy.co.jp/beleza/news/15422" },
+  { id: "beleza-league-2026-14", category: "beleza", teamName: belezaTeam.name, opponentName: "ちふれASエルフェン埼玉", competition: { name: "2026/27 WEリーグ", round: "第14節" }, kickoffAt: "2027-02-21T14:00:00+09:00", kickoffStatus: "confirmed", dateLabel: "02.21 SUN", venue: "熊谷スポーツ文化公園陸上競技場", isHome: false, status: "scheduled", broadcast: "DAZN", sourceUrl: "https://www.verdy.co.jp/beleza/news/15422" },
+  { id: "beleza-kracie-2026-7", category: "beleza", teamName: belezaTeam.name, opponentName: "ノジマステラ神奈川相模原", competition: { name: "2026/27 WEリーグ クラシエカップ", round: "第7節" }, kickoffAt: "2027-02-28T14:00:00+09:00", kickoffStatus: "confirmed", dateLabel: "02.28 SUN", venue: "相模原ギオンスタジアム", isHome: false, status: "scheduled", broadcast: "WKCTV", sourceUrl: "https://www.verdy.co.jp/beleza/news/15422" },
+  { id: "beleza-kracie-2026-8", category: "beleza", teamName: belezaTeam.name, opponentName: "RB大宮アルディージャWOMEN", competition: { name: "2026/27 WEリーグ クラシエカップ", round: "第8節" }, kickoffAt: "2027-03-07T14:00:00+09:00", kickoffStatus: "confirmed", dateLabel: "03.07 SUN", venue: "味の素フィールド西が丘", isHome: true, status: "scheduled", broadcast: "WKCTV", sourceUrl: "https://www.verdy.co.jp/beleza/news/15422" },
+  { id: "beleza-league-2026-15", category: "beleza", teamName: belezaTeam.name, opponentName: "三菱重工浦和レッズレディース", competition: { name: "2026/27 WEリーグ", round: "第15節" }, kickoffAt: "2027-03-13T15:00:00+09:00", kickoffStatus: "confirmed", dateLabel: "03.13 SAT", venue: "味の素フィールド西が丘", isHome: true, status: "scheduled", broadcast: "DAZN", sourceUrl: "https://www.verdy.co.jp/beleza/news/15422" },
+  { id: "beleza-league-2026-16", category: "beleza", teamName: belezaTeam.name, opponentName: "INAC神戸レオネッサ", competition: { name: "2026/27 WEリーグ", round: "第16節" }, kickoffAt: "2027-03-21T14:00:00+09:00", kickoffStatus: "confirmed", dateLabel: "03.21 SUN", venue: "ノエビアスタジアム神戸", isHome: false, status: "scheduled", broadcast: "DAZN", sourceUrl: "https://www.verdy.co.jp/beleza/news/15422" },
+  { id: "beleza-league-2026-17", category: "beleza", teamName: belezaTeam.name, opponentName: "セレッソ大阪ヤンマーレディース", competition: { name: "2026/27 WEリーグ", round: "第17節" }, kickoffAt: "2027-03-27T14:00:00+09:00", kickoffStatus: "confirmed", dateLabel: "03.27 SAT", venue: "平和堂ＨＡＴＯスタジアム", isHome: false, status: "scheduled", broadcast: "DAZN", sourceUrl: "https://www.verdy.co.jp/beleza/news/15422" },
+  { id: "beleza-league-2026-18", category: "beleza", teamName: belezaTeam.name, opponentName: "マイナビ仙台", competition: { name: "2026/27 WEリーグ", round: "第18節" }, kickoffAt: "2027-04-04T14:00:00+09:00", kickoffStatus: "confirmed", dateLabel: "04.04 SUN", venue: "味の素フィールド西が丘", isHome: true, status: "scheduled", broadcast: "DAZN", sourceUrl: "https://www.verdy.co.jp/beleza/news/15422" },
+  { id: "beleza-league-2026-19", category: "beleza", teamName: belezaTeam.name, opponentName: "アルビレックス新潟レディース", competition: { name: "2026/27 WEリーグ", round: "第19節" }, kickoffAt: "2027-04-11T13:00:00+09:00", kickoffStatus: "confirmed", dateLabel: "04.11 SUN", venue: "デンカビッグスワンスタジアム", isHome: false, status: "scheduled", broadcast: "DAZN", sourceUrl: "https://www.verdy.co.jp/beleza/news/15422" },
+  { id: "beleza-league-2026-20", category: "beleza", teamName: belezaTeam.name, opponentName: "RB大宮アルディージャWOMEN", competition: { name: "2026/27 WEリーグ", round: "第20節" }, kickoffAt: "2027-05-01T13:00:00+09:00", kickoffStatus: "confirmed", dateLabel: "05.01 SAT", venue: "ＮＡＣＫ５スタジアム大宮", isHome: false, status: "scheduled", broadcast: "DAZN", sourceUrl: "https://www.verdy.co.jp/beleza/news/15422" },
+  { id: "beleza-league-2026-21", category: "beleza", teamName: belezaTeam.name, opponentName: "サンフレッチェ広島レジーナ", competition: { name: "2026/27 WEリーグ", round: "第21節" }, kickoffAt: "2027-05-09T14:00:00+09:00", kickoffStatus: "confirmed", dateLabel: "05.09 SUN", venue: "味の素フィールド西が丘", isHome: true, status: "scheduled", broadcast: "DAZN", sourceUrl: "https://www.verdy.co.jp/beleza/news/15422" },
+  { id: "beleza-league-2026-22", category: "beleza", teamName: belezaTeam.name, opponentName: "ノジマステラ神奈川相模原", competition: { name: "2026/27 WEリーグ", round: "第22節" }, kickoffAt: "2027-05-15T14:00:00+09:00", kickoffStatus: "confirmed", dateLabel: "05.15 SAT", venue: "味の素フィールド西が丘", isHome: true, status: "scheduled", broadcast: "DAZN", sourceUrl: "https://www.verdy.co.jp/beleza/news/15422" },
   ...belezaUpcomingMatches.slice(1).map((fixture, index) => ({
     id: fixture.id, category: "beleza" as const, teamName: belezaTeam.name, opponentName: fixture.opponentName,
     competition: { name: fixture.fixtureMeta.competition, round: fixture.fixtureMeta.roundLabel },
@@ -211,16 +193,16 @@ const toMeta = (fixture: CommonFixture) => ({
 export const toBelezaUpcomingMatch = (fixture: CommonFixture): UpcomingFixture => ({
   id: fixture.id, dateLabel: fixture.dateLabel ?? "TBD",
   kickoffLabel: fixture.kickoffAt ? new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(fixture.kickoffAt)) : "TBD",
-  fixtureMeta: toMeta(fixture), isHome: fixture.isHome, hideHomeAwayLabel: fixture.hideHomeAwayLabel, opponentName: fixture.opponentName, venue: fixture.venue,
+  fixtureMeta: toMeta(fixture), isHome: fixture.isHome, hideHomeAwayLabel: fixture.hideHomeAwayLabel, opponentName: fixture.opponentName, venue: fixture.venue, broadcast: fixture.broadcast,
 });
 
 export type BelezaSeasonHistoryView = {
-  id: string; dateLabel: string; round: string; homeTeamName: string; awayTeamName: string; homeScore: number; awayScore: number; result: "win" | "draw" | "loss"; detailMatchId?: string;
+  id: string; dateLabel: string; round: string; homeTeamName: string; awayTeamName: string; homeScore: number; awayScore: number; result: "win" | "draw" | "loss"; penaltyLabel?: string; detailMatchId?: string;
 };
 
 export const toBelezaSeasonHistoryEntry = (fixture: CommonFixture): BelezaSeasonHistoryView => {
   const score = fixture.score!; const opponent = fixture.opponentName;
   const homeTeamName = fixture.isHome ? fixture.teamName : opponent; const awayTeamName = fixture.isHome ? opponent : fixture.teamName;
   const own = fixture.isHome ? score.home : score.away; const other = fixture.isHome ? score.away : score.home;
-  return { id: fixture.id, dateLabel: fixture.dateLabel ?? "TBD", round: fixture.id === "beleza-empress-2026-3" ? "皇后杯 3回戦" : fixture.competition.round ?? "", homeTeamName, awayTeamName, homeScore: score.home, awayScore: score.away, result: own === other ? "draw" : own > other ? "win" : "loss", detailMatchId: fixture.detailMatchId };
+  return { id: fixture.id, dateLabel: fixture.dateLabel ?? "TBD", round: fixture.id === "beleza-empress-2026-3" ? "皇后杯 3回戦" : fixture.competition.round ?? "", homeTeamName, awayTeamName, homeScore: score.home, awayScore: score.away, result: fixture.id === "beleza-empress-2026-qf" ? "loss" : own === other ? "draw" : own > other ? "win" : "loss", penaltyLabel: fixture.id === "beleza-empress-2026-qf" ? "PK 3-2" : undefined, detailMatchId: fixture.detailMatchId };
 };

@@ -36,7 +36,7 @@ export function BelezaSeasonHistory({ entries }: { entries: BelezaSeasonHistoryV
             <span className="col-span-4 col-start-1 row-start-2 grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-3 text-text-primary md:col-span-1 md:col-start-3 md:row-start-1">
               <span className="min-w-0 text-right break-words">{entry.homeTeamName}</span>
               <span className="whitespace-nowrap text-[15px] font-bold tabular-nums md:text-[13px]">
-                {entry.homeScore}-{entry.awayScore}
+                {entry.homeScore}-{entry.awayScore}{entry.penaltyLabel && <span className="block text-[10px] text-center">{entry.penaltyLabel}</span>}
               </span>
               <span className="min-w-0 text-left break-words">{entry.awayTeamName}</span>
             </span>

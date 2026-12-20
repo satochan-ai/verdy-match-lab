@@ -1,3 +1,4 @@
+import { KashimaResultPage } from "@/components/match/KashimaResultPage";
 import { GambaFormationReview, GambaResultReview, GambaResultPage } from "@/components/match/GambaResultExtras";
 import { MachidaEmperorFormationReview, MachidaEmperorResultReview } from "@/components/match/MachidaEmperorResultExtras";
 import { KyotoFormationReview, KyotoResultReview } from "@/components/match/KyotoResultExtras";
@@ -107,6 +108,7 @@ export default async function MatchDetailPage({
     />
   );
 
+  if (match.id === "sched-kashima-away" && displayStatus === "finished") return <KashimaResultPage match={displayMatch} />;
   if (isGambaResult && displayStatus === "finished") return <GambaResultPage match={displayMatch} />;
 
   return (
