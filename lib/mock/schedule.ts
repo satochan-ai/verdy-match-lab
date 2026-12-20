@@ -272,6 +272,24 @@ export const scheduleMatches: ScheduleMatch[] = [
   { id: "sched-kashima-away", competition: "j1", round: "第20節", kickoffAt: "2026-12-19T15:03:00+09:00", venue: "ＭＵＦＧスタジアム", isVerdyHome: false, opponentName: "鹿島アントラーズ", status: "finished", homeScore: 2, awayScore: 1, detailMatchId: "sched-kashima-away" },
   // https://www.verdy.co.jp/news/15372
   { id: "sched-urawa-2027", competition: "j1", round: "第21節", kickoffAt: "2027-02-14T14:00:00+09:00", venue: "ＭＵＦＧスタジアム", isVerdyHome: true, opponentName: "浦和レッズ", status: "scheduled" },
+  // 東京ヴェルディ公式 https://www.verdy.co.jp/match/schedule/
+  { id: "sched-hiroshima-2027", competition: "j1", round: "第22節", kickoffAt: "2027-02-20T15:00:00+09:00", venue: "エディオンピースウイング広島", isVerdyHome: false, opponentName: "サンフレッチェ広島", status: "scheduled" },
+  { id: "sched-kyoto-2027", competition: "j1", round: "第23節", kickoffAt: "2027-02-28T15:00:00+09:00", venue: "サンガスタジアム by ＫＹＯＣＥＲＡ", isVerdyHome: false, opponentName: "京都サンガF.C.", status: "scheduled" },
+  { id: "sched-yokohama-fm-2027", competition: "j1", round: "第24節", kickoffAt: "2027-03-06T15:00:00+09:00", venue: "ＭＵＦＧスタジアム", isVerdyHome: true, opponentName: "横浜F・マリノス", status: "scheduled" },
+  { id: "sched-chiba-2027", competition: "j1", round: "第25節", kickoffAt: "2027-03-10T19:00:00+09:00", venue: "フクダ電子アリーナ", isVerdyHome: false, opponentName: "ジェフユナイテッド千葉", status: "scheduled" },
+  { id: "sched-mito-2027", competition: "j1", round: "第26節", kickoffAt: "2027-03-13T15:00:00+09:00", venue: "味の素スタジアム", isVerdyHome: true, opponentName: "水戸ホーリーホック", status: "scheduled" },
+  { id: "sched-kashiwa-2027", competition: "j1", round: "第27節", kickoffAt: "2027-03-20T16:00:00+09:00", venue: "三協フロンテア柏スタジアム", isVerdyHome: false, opponentName: "柏レイソル", status: "scheduled" },
+  { id: "sched-machida-2027", competition: "j1", round: "第28節", kickoffAt: "2027-04-03T15:00:00+09:00", venue: "味の素スタジアム", isVerdyHome: true, opponentName: "FC町田ゼルビア", status: "scheduled" },
+  { id: "sched-gamba-2027", competition: "j1", round: "第29節", kickoffAt: "2027-04-10T15:00:00+09:00", venue: "味の素スタジアム", isVerdyHome: true, opponentName: "ガンバ大阪", status: "scheduled" },
+  { id: "sched-kawasaki-2027", competition: "j1", round: "第30節", kickoffAt: "2027-04-17T17:00:00+09:00", venue: "Ｕｖａｎｃｅとどろきスタジアム　ｂｙ　Ｆｕｊｉｔｓｕ", isVerdyHome: false, opponentName: "川崎フロンターレ", status: "scheduled" },
+  { id: "sched-shimizu-2027", competition: "j1", round: "第31節", kickoffAt: "2027-04-24T14:00:00+09:00", venue: "味の素スタジアム", isVerdyHome: true, opponentName: "清水エスパルス", status: "scheduled" },
+  { id: "sched-fukuoka-2027", competition: "j1", round: "第32節", kickoffAt: "2027-04-29T14:00:00+09:00", venue: "ベスト電器スタジアム", isVerdyHome: false, opponentName: "アビスパ福岡", status: "scheduled" },
+  { id: "sched-cerezo-2027", competition: "j1", round: "第33節", kickoffAt: "2027-05-04T15:00:00+09:00", venue: "味の素スタジアム", isVerdyHome: true, opponentName: "セレッソ大阪", status: "scheduled" },
+  { id: "sched-fc-tokyo-2027", competition: "j1", round: "第34節", kickoffAt: "2027-05-09T14:00:00+09:00", venue: "味の素スタジアム", isVerdyHome: false, opponentName: "FC東京", status: "scheduled" },
+  { id: "sched-kobe-2027", competition: "j1", round: "第35節", kickoffAt: "2027-05-15T15:00:00+09:00", venue: "ノエビアスタジアム神戸", isVerdyHome: false, opponentName: "ヴィッセル神戸", status: "scheduled" },
+  { id: "sched-nagasaki-2027", competition: "j1", round: "第36節", kickoffAt: "2027-05-22T14:00:00+09:00", venue: "味の素スタジアム", isVerdyHome: true, opponentName: "V・ファーレン長崎", status: "scheduled" },
+  { id: "sched-okayama-2027", competition: "j1", round: "第37節", kickoffAt: "2027-05-29T14:00:00+09:00", venue: "味の素スタジアム", isVerdyHome: true, opponentName: "ファジアーノ岡山", status: "scheduled" },
+  { id: "sched-nagoya-2027", competition: "j1", round: "第38節", kickoffAt: "2027-06-06T14:00:00+09:00", venue: "パロマ瑞穂スタジアム", isVerdyHome: false, opponentName: "名古屋グランパス", status: "scheduled" },
 ];
 
 export function getPreviousMatches(limit = 5): ScheduleMatch[] {
