@@ -1,7 +1,7 @@
 import type { CommonFixture } from "../types/fixture";
 
 export function beforeGambaResult(fixtures: readonly CommonFixture[]): CommonFixture[] {
-  return fixtures.filter(f => f.id !== "sched-urawa-2027").map(f => f.id === "sched-kashima-away" ? { ...f, kickoffAt: "2026-12-19T15:00:00+09:00", status: "scheduled" as const, score: undefined, detailMatchId: undefined } : f).map(f => f.id === "sched-gamba-j1" ? { ...f, kickoffAt: "2026-12-12T16:00:00+09:00", status: "scheduled", score: undefined, detailMatchId: undefined } : f);
+  return fixtures.filter(f => !f.id.endsWith("-2027")).map(f => f.id === "sched-kashima-away" ? { ...f, kickoffAt: "2026-12-19T15:00:00+09:00", status: "scheduled" as const, score: undefined, detailMatchId: undefined } : f).map(f => f.id === "sched-gamba-j1" ? { ...f, kickoffAt: "2026-12-12T16:00:00+09:00", status: "scheduled", score: undefined, detailMatchId: undefined } : f);
 }
 
 export function beforeMachidaEmperorResult(fixtures: readonly CommonFixture[]): CommonFixture[] {
