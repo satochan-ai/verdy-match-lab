@@ -10,8 +10,8 @@ test("match, schedule and archive", () => {
   assert.equal(match.officialRecord.attendance, 3003);
   assert.equal(matches.filter(m => m.id === match.id).length, 1);
   assert.equal(getArchiveMatches().filter(m => m.id === match.id).length, 1);
-  assert.equal(getRecentFinishedMatch().id, "sched-gamba-j1");
-  assert.equal(getUpcomingFixtures(topFixtures, new Date("2026-12-13T00:00:00+09:00"))[0].id, "sched-kashima-away");
+  assert.equal(getRecentFinishedMatch().id, "sched-kashima-away");
+  assert.equal(getUpcomingFixtures(topFixtures, new Date("2026-12-20T00:00:00+09:00"))[0].id, "sched-urawa-2027");
   assert.ok(match.goals.every(goal => !("assist" in goal)));
 });
 test("observed phase positions, numbers and substitutions", () => {

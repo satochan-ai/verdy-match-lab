@@ -1,3 +1,4 @@
+import { omiyaEmpressMatch, omiyaEmpressTeam, omiyaEmpressGoals, omiyaEmpressCards, omiyaEmpressSubstitutions, omiyaEmpressOpponentLineup, omiyaEmpressBelezaLineup, omiyaEmpressOfficialRecord } from "@/lib/mock/beleza-omiya-empress";
 import { empressCerezoMatch, empressCerezoHalfScores, empressCerezoGoals, empressCerezoCards, empressCerezoSubstitutions, empressCerezoOpponentLineup, empressCerezoBelezaLineup, empressCerezoOfficialRecord, empressCerezoStats } from "@/lib/mock/beleza-cerezo-empress";
 import { chukyoMatch, chukyoTeam, chukyoHalfScores, chukyoGoals, chukyoSubstitutions, chukyoBelezaLineup, chukyoOpponentLineup, chukyoOfficialRecord, chukyoStats } from "@/lib/mock/beleza-chukyo-empress";
 import type { Metadata } from "next";
@@ -174,6 +175,7 @@ export default async function BelezaMatchDetailPage({
   const { id } = await params;
   if (!getCategoryDetailHref("beleza", id)) notFound();
 
+  if (id === omiyaEmpressMatch.id) return <BelezaEmpressOmiyaDetail />;
   if (id === empressCerezoMatch.id) return <BelezaEmpressCerezoDetail />;
   if (id === chukyoMatch.id) return <BelezaChukyoDetail />;
   if (id === belezaInacLeagueMatch.id) return <BelezaInacLeagueDetail />;
@@ -1489,4 +1491,9 @@ function BelezaEmpressCerezoDetail() {
       <p className="text-[12px] text-text-secondary"><a className="underline" href={match.sourceUrl}>JFA公式試合ページ</a> ／ <a className="underline" href="https://www.jfa.jp/match/empressscup_2026/schedule_result/pdf/m36.pdf">JFA公式記録PDF</a></p>
     </section>
   </div>;
+}
+
+function BelezaEmpressOmiyaDetail() {
+  const match = omiyaEmpressMatch;
+  return <div className="space-y-8 pb-4"><Link href="/beleza" className="text-[13px] font-bold text-deep-green">← 戻る</Link><h1 className="text-[15px] font-bold">試合終了（延長・PK戦）</h1><ArchivedMatchHero competition={match.competition} dateLabel={match.dateLabel} resultLabel="loss" homeTeamName={match.homeTeamName} awayTeamName={match.awayTeamName} homeScore={match.homeScore} awayScore={match.awayScore} kickoffLabel="15:05" kickoffCaption="KICK OFF" hideHomeAwayLabel venue={match.venue} halfScores={{firstHalf: "0-0", secondHalf: "0-0"}} goals={omiyaEmpressGoals} /><p>延長前半 0-1 ／ 延長後半 1-0 ／ PK戦 3-2で大宮が勝利。ベレーザは準々決勝敗退。</p><p className="text-sm">PK戦：ベレーザ先攻。ベレーザ 19 塩越 ×、25 ダネル・タン ×、13 氏原 ○、14 眞城 ×、2 青木 ○ ／ 大宮 10 乗松 ×、8 阪口 ×、6 杉澤 ○、20 門脇 ○、5 岩下 ○。</p><BelezaLiveOfficialLineups belezaTeam={belezaTeam} belezaLineup={omiyaEmpressBelezaLineup} opponentTeam={omiyaEmpressTeam} opponentLineup={omiyaEmpressOpponentLineup} showPositions caption="JFA公式記録の登録ポジションによる先発・控えです。布陣と左右順は未確認です。" /><p className="text-sm">監督：大宮 柳井里奈 ／ ベレーザ 楠瀬直木</p><MatchRecord homeTeamName={match.homeTeamName} awayTeamName={match.awayTeamName} goals={omiyaEmpressGoals} cards={omiyaEmpressCards} substitutions={omiyaEmpressSubstitutions} officialRecord={omiyaEmpressOfficialRecord} officialSourceLabel="JFA公式記録PDF" /><p className="text-xs">前の試合が延長・PK戦となり、キックオフは15:05に変更。<a className="underline" href={match.sourceUrl}>JFA公式試合ページ</a></p></div>;
 }

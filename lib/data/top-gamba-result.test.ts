@@ -15,9 +15,9 @@ test("結果と日程は同じIDで一度だけ登録し、次戦は鹿島", () 
   assert.ok(match.goals.every(g => !("assist" in g)));
   assert.equal(matches.filter(m => m.id === match.id).length, 1);
   assert.equal(getArchiveMatches().filter(m => m.id === match.id).length, 1);
-  assert.equal(getRecentFinishedMatch().id, match.id);
-  const next = getUpcomingFixtures(topFixtures, new Date("2026-12-13T00:00:00+09:00"))[0];
-  assert.deepEqual([next.id, next.kickoffAt, next.venue], ["sched-kashima-away", "2026-12-19T15:00:00+09:00", "ＭＵＦＧスタジアム"]);
+  assert.equal(getRecentFinishedMatch().id, "sched-kashima-away");
+  const next = getUpcomingFixtures(topFixtures, new Date("2026-12-20T00:00:00+09:00"))[0];
+  assert.deepEqual([next.id, next.kickoffAt, next.venue], ["sched-urawa-2027", "2027-02-14T14:00:00+09:00", "ＭＵＦＧスタジアム"]);
   for (const team of [match.actualLineups.home, match.actualLineups.away]) {
     assert.equal(Object.values(team.starters).flat().length, 11);
     assert.equal(Object.values(team.bench).flat().length, 9);

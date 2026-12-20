@@ -1,3 +1,4 @@
+import { kashimaResult } from "./top-kashima-result.ts";
 import { gambaResult } from "./top-gamba-result.ts";
 import { machidaEmperorResult } from "./top-machida-emperor-result.ts";
 import { kyotoResult } from "./top-kyoto-result.ts";
@@ -19,6 +20,7 @@ function opponent(id: string, name: string) {
 }
 
 export const matches: Match[] = [
+  kashimaResult,
   gambaResult,
   machidaEmperorResult,
   kyotoResult,
