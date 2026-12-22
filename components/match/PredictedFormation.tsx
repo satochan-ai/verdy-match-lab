@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { PredictedLineup, Team } from "@/types/domain";
 
 const formationRows: Record<string, number[]> = {
@@ -28,10 +29,13 @@ export function FormationPitch({
   team,
   lineup,
   idPrefix = "formation",
+  playersLayer,
 }: {
   team: Team;
   lineup: PredictedLineup;
   idPrefix?: string;
+  /** 指定時はピッチ内の選手表示を差し替える。 */
+  playersLayer?: ReactNode;
 }) {
   const rows = formationRows[lineup.formation];
 
@@ -66,7 +70,7 @@ export function FormationPitch({
         <div className="pointer-events-none absolute inset-x-[18%] top-0 h-6 border-x border-b border-fusion-black/15 lg:h-11" />
         <div className="pointer-events-none absolute inset-x-[18%] bottom-0 h-6 border-x border-t border-fusion-black/15 lg:h-11" />
 
-        <div className="relative z-10 flex min-h-56 flex-col justify-between gap-2 lg:min-h-[25rem] lg:gap-3">
+        {playersLayer ?? <div className="relative z-10 flex min-h-56 flex-col justify-between gap-2 lg:min-h-[25rem] lg:gap-3">
           {[...outfieldRows].reverse().map((players, rowIndex) => {
             const wideMidfield = lineup.formation === "4-2-2-1" && rowIndex === 1;
             const centralMidfield = lineup.formation === "4-2-2-1" && rowIndex === 2;
@@ -88,7 +92,7 @@ export function FormationPitch({
           <div className="grid grid-cols-1">
             <PlayerMarker player={goalkeeper} team={team} />
           </div>
-        </div>
+        </div>}
       </div>
     </section>
   );
@@ -104,7 +108,7 @@ export function PredictedFormation({
   return <FormationPitch team={team} lineup={lineup} idPrefix="predicted-formation" />;
 }
 
-function PlayerMarker({
+export function PlayerMarker({
   player,
   team,
 }: {
