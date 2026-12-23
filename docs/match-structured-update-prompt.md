@@ -23,7 +23,7 @@
 
 開始前：
 1. 現在branch、status、HEAD、origin/masterを確認する。
-2. 最新origin/masterから今回専用の新branchを作成する。merge済みbranchを再利用しない。
+2. [workflow](../.agents/core/workflow.md)に従って専用worktreeで作業する。ローカルmasterのcheckout・同期に依存せず、メインの作業フォルダーでbranch切り替え・stash・restore・cleanをしない。
 3. 対象カテゴリー、対象fixture、detailMatchIdを既存データと照合する。
 4. 変更対象fixture、detail、変更しないfieldを整理してから編集する。
 
@@ -71,7 +71,7 @@
 3. NEXT、NEXT5、LAST、HISTORY、HOME、detail routeをカテゴリーに応じて確認する。
 4. npm test、npx tsc --noEmit、npm run lint、npm run build、git diff --checkを実行する。
 5. 別試合・別カテゴリー・Editorial Layer・保護WIPがdiffに入っていないことを確認する。
-6. 問題がなければ対象ファイルだけをcommitし、push、PR、PR diff確認、通常merge、master同期、Production確認を行う。
+6. 問題がなければ対象ファイルだけをcommit、pushし、PR diffとQAを確認して停止し、本人の明示承認を待つ。そのPRへの明示承認後にのみ、[workflow](../.agents/core/workflow.md)に従ってmergeし、origin/masterとProductionを確認する。
 7. Vercel CLIで直接deployしない。GitHub merge後の自動deployだけを使う。
 
 最終報告には、対象fixture、変更ファイル、変更しなかったfield、validation結果、QA、Git/PR、Production、未確認事項を含める。

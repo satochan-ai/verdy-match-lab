@@ -10,7 +10,7 @@
 4. 公式URLを添えて、試合前・スタメン・試合終了後の該当テンプレートを渡す。
 5. Claude Codeが既存fixture、detailMatchId、status、score、表示先を確認する。
 6. 変更後にselector、validation、test、typecheck、lint、build、diffを確認する。
-7. 問題がなければ、専用branch、commit、push、PR、merge、master同期、Production確認まで進める。
+7. 問題がなければ、[workflow](../.agents/core/workflow.md)に従って専用worktreeで作業し、PR作成とQA確認後に停止して本人の明示承認を待つ。merge後の確認は、そのPRへの承認後に行う。
 
 ## 試合前
 
@@ -190,9 +190,9 @@ BELEZA：□ fixture validation errors=0 □ LAST □ HISTORY
 
 ## Claude Codeの標準動作
 
-入力を受けたら、現在branch・status・HEADを確認し、最新`origin/master`から専用branchを作成します。対象fixtureと既存detailを調査し、公式URLと入力値を照合したうえで必要なファイルだけ変更します。
+入力を受けたら、現在branch・status・HEADを確認し、[workflow](../.agents/core/workflow.md)に従って専用worktreeで作業します。ローカルmasterのcheckout・同期に依存せず、メインの作業フォルダーでbranch切り替え・stash・restore・cleanは行いません。対象fixtureと既存detailを調査し、公式URLと入力値を照合したうえで必要なファイルだけ変更します。
 
-変更後はselector、validation、`npm test`、`npx tsc --noEmit`、`npm run lint`、`npm run build`、`git diff --check`を実行します。問題がなければ、対象ファイルだけをcommitしてpushし、PR差分を確認してから通常mergeします。merge済みbranchは再利用せず、force push、reset、restore、stash、cleanは行いません。`.claude/launch.json`、`AGENTS.md`、`Pictures/`はstageしません。
+変更後はselector、validation、`npm test`、`npx tsc --noEmit`、`npm run lint`、`npm run build`、`git diff --check`を実行します。問題がなければ、対象ファイルだけをcommitしてpushし、PR差分とQAを確認して停止し、本人の明示承認を待ちます。そのPRへの明示承認後にのみ、[workflow](../.agents/core/workflow.md)に従ってmergeし、origin/masterとProductionを確認します。merge済みbranchは再利用せず、force push、reset、restore、stash、cleanは行いません。`.claude/launch.json`、`AGENTS.md`、`Pictures/`はstageしません。
 
 Vercel CLIで直接deployせず、GitHub merge後の自動deployを使用します。
 
