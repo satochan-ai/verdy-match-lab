@@ -25,14 +25,4 @@ Do not require a zero-warning console universally. Do not execute unrelated inte
 - BELEZA work requires affected `/beleza` or `/beleza/matches/[id]` routes. TOP TEAM and U-21 are conditional on shared impact.
 - U-21 follows the same rule for `/u21` and `/u21/matches/[id]`.
 
-## Tool mapping
-
-| Acceptance | Claude Code | Codex |
-| --- | --- | --- |
-| Start preview | Claude launch or terminal | terminal command or available preview/browser surface |
-| Confirm URL | launch/server output or browser | server output or browser connection |
-| Desktop/mobile review | browser resize or preview viewport | browser/preview viewport |
-| Console review | browser developer tools | browser console surface |
-| Visual evidence | screenshot or visual preview | screenshot or visual preview |
-
 The criterion is the rendered result, not a particular browser or screenshot mechanism. Do not start a preview for documentation-only work unless it resolves a relevant uncertainty.

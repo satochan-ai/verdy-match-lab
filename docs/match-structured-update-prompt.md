@@ -23,7 +23,7 @@
 
 開始前：
 1. 現在branch、status、HEAD、origin/masterを確認する。
-2. 最新origin/masterから今回専用の新branchを作成する。merge済みbranchを再利用しない。
+2. [workflow](../.agents/core/workflow.md)に従って専用worktreeで作業する。ローカルmasterのcheckout・同期に依存せず、メインの作業フォルダーでbranch切り替え・stash・restore・cleanをしない。
 3. 対象カテゴリー、対象fixture、detailMatchIdを既存データと照合する。
 4. 変更対象fixture、detail、変更しないfieldを整理してから編集する。
 
@@ -56,7 +56,7 @@
 - スタメン：公式Starting XI、bench、公式に明記されたformation/captain、officialRecordだけ。
 - 試合終了後：status、HOME/AWAY score、得点、カード、交代、actual lineup、stats、officialRecordのうち提供された項目だけ。
 - 日程変更：該当するkickoff、venue、opponentなどだけ。NEXT/NEXT5の追随を確認する。
-- 延期・中止：既存status modelの値を使う。新日程未定を推測しない。
+- 延期・中止：U-21とBELEZAのCommonFixtureは`FixtureStatus`の`postponed`か`cancelled`を使う。TOPの`MatchStatus`にはこの値がないため、データを変更せず、必要な型変更を報告する。新日程未定を推測しない。
 
 安全確認：
 - scoreはHOME/AWAYの方向を保つ。東京V視点へ勝手に変換しない。
@@ -69,9 +69,9 @@
 1. TOPはCommonFixture validationとvalidateTopFixtureConsistencyを実行し、errors/warningsを報告する。
 2. U-21/BELEZAはvalidateFixturesを実行し、error=0を確認する。
 3. NEXT、NEXT5、LAST、HISTORY、HOME、detail routeをカテゴリーに応じて確認する。
-4. npm test、npx tsc --noEmit、npm run lint、npm run build、git diff --checkを実行する。
+4. npm test、npx next typegen、npx tsc --noEmit --incremental false、npm run lint、npm run build、git diff --checkを実行する。
 5. 別試合・別カテゴリー・Editorial Layer・保護WIPがdiffに入っていないことを確認する。
-6. 問題がなければ対象ファイルだけをcommitし、push、PR、PR diff確認、通常merge、master同期、Production確認を行う。
+6. 問題がなければ対象ファイルだけをcommit、pushし、PR diffとQAを確認して停止し、本人の明示承認を待つ。そのPRへの明示承認後にのみ、[workflow](../.agents/core/workflow.md)に従ってmergeし、origin/masterとProductionを確認する。
 7. Vercel CLIで直接deployしない。GitHub merge後の自動deployだけを使う。
 
 最終報告には、対象fixture、変更ファイル、変更しなかったfield、validation結果、QA、Git/PR、Production、未確認事項を含める。
