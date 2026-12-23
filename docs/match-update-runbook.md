@@ -29,7 +29,8 @@ HOME / AWAY：
 stage：
 節 / 回戦：
 会場：
-status：scheduled / TBD
+status：scheduled
+kickoffStatus：confirmed / tbd / date_range
 公式URL：
 
 補足：
@@ -137,7 +138,7 @@ status：cancelled
 公式URL：
 ```
 
-延期・中止は既存status modelに合わせ、未確認の再試合日を作りません。
+延期・中止は既存status modelに合わせ、未確認の再試合日を作りません。`postponed`と`cancelled`を持つのは`FixtureStatus`（`lib/types/fixture.ts`）で、TOPの日程元`ScheduleMatch`が使う`MatchStatus`（`types/domain.ts`）にはありません。TOPの延期・中止は型の変更が必要なため、データを書き換えずに必要な変更を報告します。
 
 ## カテゴリー別の更新場所
 
@@ -192,13 +193,13 @@ BELEZA：□ fixture validation errors=0 □ LAST □ HISTORY
 
 入力を受けたら、現在branch・status・HEADを確認し、[workflow](../.agents/core/workflow.md)に従って専用worktreeで作業します。ローカルmasterのcheckout・同期に依存せず、メインの作業フォルダーでbranch切り替え・stash・restore・cleanは行いません。対象fixtureと既存detailを調査し、公式URLと入力値を照合したうえで必要なファイルだけ変更します。
 
-変更後はselector、validation、`npm test`、`npx tsc --noEmit`、`npm run lint`、`npm run build`、`git diff --check`を実行します。問題がなければ、対象ファイルだけをcommitしてpushし、PR差分とQAを確認して停止し、本人の明示承認を待ちます。そのPRへの明示承認後にのみ、[workflow](../.agents/core/workflow.md)に従ってmergeし、origin/masterとProductionを確認します。merge済みbranchは再利用せず、force push、reset、restore、stash、cleanは行いません。`.claude/launch.json`、`AGENTS.md`、`Pictures/`はstageしません。
+変更後はselector、validation、`npm test`、`npx next typegen`、`npx tsc --noEmit --incremental false`、`npm run lint`、`npm run build`、`git diff --check`を実行します。問題がなければ、対象ファイルだけをcommitしてpushし、PR差分とQAを確認して停止し、本人の明示承認を待ちます。そのPRへの明示承認後にのみ、[workflow](../.agents/core/workflow.md)に従ってmergeし、origin/masterとProductionを確認します。merge済みbranchは再利用せず、force push、reset、restore、stash、cleanは行いません。`.claude/launch.json`と`Pictures/`はstageしません。`AGENTS.md`はNext.js自動更新ブロックのみの差分に限りcommit対象とし、それ以外の変更が混ざる場合はstageしません。
 
 Vercel CLIで直接deployせず、GitHub merge後の自動deployを使用します。
 
 ## 情報の扱い
 
-公式情報の優先順位は、東京ヴェルディ公式、Jリーグ・WEリーグ・JFA公式、対戦相手公式の順です。速報と確定記録が異なる場合は、確定後に更新します。
+公式情報を参照する順番は、東京ヴェルディ公式、Jリーグ・WEリーグ・JFA公式、対戦相手公式です。この順番だけを根拠に値を自動採用せず、情報源の値が異なる場合は両方を「要確認」に記載します。速報と確定記録が異なる場合も確認し、確定後に更新します。
 
 fixture、lineup、score、stats、写真、analysisを入力情報なしに補完しません。三策、戦術分析、独自summaryはeditorialであり、公式記録へ混在させません。
 
@@ -210,9 +211,9 @@ fixture、lineup、score、stats、写真、analysisを入力情報なしに補�
 - validator error：Match ID、field、schedule値、Match値を確認し、データを勝手に修正しない。
 - validator warning：competition/roundや表記差を確認する。TOPはscheduleとMatchの役割を分ける。
 - TBD：未確定の日時・会場・対戦相手を確定値に変換しない。
-- postponed / cancelled：既存status modelとselectorの除外条件を確認する。
+- postponed / cancelled：カテゴリーごとのstatus modelとselectorの除外条件を確認し、TOPは型変更が必要なためデータを変更せず報告する。
 
-## 現在の次戦を使った入力例
+## 入力例
 
 以下は更新データを捏造しないための記入例です。未確定値はplaceholderのままにします。
 
@@ -220,11 +221,11 @@ fixture、lineup、score、stats、写真、analysisを入力情報なしに補�
 【試合終了後更新】
 
 カテゴリー：TOP
-対象試合：09.02 ヴィッセル神戸
+対象試合：<MM.DD 対戦相手>
 status：finished
 
-HOMEチーム：東京ヴェルディ
-AWAYチーム：ヴィッセル神戸
+HOMEチーム：<公式表記>
+AWAYチーム：<公式表記>
 home score：<公式確定値>
 away score：<公式確定値>
 前半 home score：<公式確認時のみ>

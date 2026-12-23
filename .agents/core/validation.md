@@ -37,7 +37,7 @@ Before or while validating, determine whether a failure was present before the c
 
 ## Evidence and freshness
 
-For every completed, skipped, or failed check record: `kind`, `method`, `command` (or `none`), `cwd`, `target`, `status`, `evidence`, and `recorded_at`. A validation result becomes stale when its HEAD, diff, or relevant modified files change. In a handoff, identify planned, completed, not-run, and failed checks separately.
+In a handoff, record each completed, skipped, or failed check with: `kind`, `method`, `command` (or `none`), `cwd`, `target`, `status`, `evidence`, and `recorded_at`. A validation result becomes stale when its HEAD, diff, or relevant modified files change. In a handoff, identify planned, completed, not-run, and failed checks separately.
 
 ## Project report items
 

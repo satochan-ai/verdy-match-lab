@@ -53,7 +53,8 @@ HOME / AWAY：
 stage：
 節 / 回戦：
 会場：
-status：scheduled / TBD / 未確認
+status：scheduled / 未確認
+kickoffStatus：confirmed / tbd / date_range / 未確認
 公式URL：
 補足：
 要確認：
@@ -84,7 +85,7 @@ away score：
 前半 home score：未確認
 前半 away score：未確認
 得点：分｜チーム｜選手名
-カード：分｜チーム｜選手名｜YELLOW / RED
+カード：分｜チーム｜選手名｜yellow / red
 交代：分｜チーム｜IN｜OUT
 Starting XI：
 ベンチ：

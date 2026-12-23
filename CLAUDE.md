@@ -10,4 +10,4 @@
 
 # Verdy Match Lab: Claude adapter
 
-These imports are the project specification. Read the task-relevant files before changing the project and follow the Common Core Work Modes and `.agents/core/workflow.md`; do not infer delivery authorization from this adapter. For a resumed or transferred task, read `handoff.md` and the applicable `.agents/handoff/` record. `.claude/launch.json` is a Claude-specific local preview configuration and is protected unless the user explicitly asks to change it.
+These imports are the project specification. The imported files are already loaded; apply the task-relevant parts before changing the project and follow the Common Core Work Modes and `.agents/core/workflow.md`; do not infer delivery authorization from this adapter. For a resumed or transferred task, read `handoff.md` and the applicable `.agents/handoff/` record. `.claude/launch.json` is a Claude-specific local preview configuration and is protected unless the user explicitly asks to change it.
